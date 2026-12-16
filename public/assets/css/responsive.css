@@ -1,0 +1,584 @@
+/* ==========================================================================
+   Venture Studio Capital Partners — Responsive Breakpoints
+   Breakpoints: Mobile (<768px), Tablet (768-991px), Desktop (>=992px),
+   Pin tier (>=1100px wide AND >=700px tall).
+   ========================================================================== */
+
+/* Desktop medium (<1200px): hide phone link in header to keep 3-zone breathing room */
+@media (max-width: 1199.98px) {
+  .header-phone {
+    display: none;
+  }
+}
+
+/* Unpinned / Tablet & Below (<1100px or short viewports <700px tall) */
+@media (max-width: 1099.98px), (max-height: 699.98px) {
+  .banks-viewport {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .banks-viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  .banks-track {
+    padding-bottom: var(--space-3);
+  }
+
+  .bank-photo-card,
+  .bank-card {
+    scroll-snap-align: start;
+  }
+
+  .banks-progress {
+    display: none;
+  }
+
+  .slider-dots {
+    display: flex;
+  }
+
+  /* Section 08 sticky vertical card stack fallback */
+  .steps-stage {
+    min-height: auto;
+    display: block;
+  }
+
+  .steps-indicator {
+    display: none;
+  }
+
+  .steps-stack {
+    height: auto;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    margin-top: var(--space-6);
+  }
+
+  .step-card {
+    position: sticky;
+    min-height: 400px;
+    padding: var(--space-5);
+  }
+
+  .step-card--1 {
+    top: calc(var(--header-h-scrolled) + 12px);
+    transform: rotate(-1deg);
+  }
+
+  .step-card--2 {
+    top: calc(var(--header-h-scrolled) + 26px);
+    transform: rotate(1deg);
+  }
+
+  .step-card--3 {
+    top: calc(var(--header-h-scrolled) + 40px);
+    transform: rotate(-1deg);
+  }
+}
+
+/* Tablet & Below (<992px) */
+@media (max-width: 991.98px) {
+  .site-nav,
+  .site-header__actions {
+    display: none;
+  }
+
+  .header-mobile-controls {
+    display: flex;
+  }
+
+  .site-logo__img {
+    height: 36px;
+  }
+
+  /* Section 02: Hero tablet reflow */
+  .hero {
+    min-height: auto;
+    padding-top: var(--space-6);
+  }
+
+  .hero__grid {
+    grid-template-columns: 1fr;
+    row-gap: var(--space-5);
+  }
+
+  .hero__headline-col,
+  .hero__support-col,
+  .hero__badges-col,
+  .hero__stage-col {
+    grid-column: 1 / -1;
+  }
+
+  .hero__support-col {
+    padding-top: 0;
+  }
+
+  .hero__badges-col {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    padding-block: 0;
+  }
+
+  .hero__stage-col {
+    min-height: 390px;
+  }
+
+  .hero-cutout-wrap {
+    width: 280px;
+    height: 340px;
+  }
+
+  .hero-card {
+    width: 240px;
+    min-height: 164px;
+    padding: var(--space-4);
+  }
+
+  .hero-card--left {
+    left: var(--space-2);
+    bottom: 48px;
+    transform: rotate(-8deg);
+  }
+
+  .hero-card--right {
+    right: var(--space-2);
+    bottom: 36px;
+    transform: rotate(8deg);
+  }
+
+  .hero-card__heading {
+    font-size: 1.25rem;
+  }
+
+  .hero-card__list {
+    font-size: var(--fs-micro);
+  }
+
+  /* Section 03: Loans unpinned tablet */
+  .loans-stage {
+    min-height: auto;
+    padding: var(--space-4);
+  }
+
+  .loans-photo-box {
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+    margin-bottom: var(--space-4);
+  }
+
+  .loans-tablist {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    padding-bottom: var(--space-2);
+    scrollbar-width: none;
+  }
+
+  .loans-tablist::-webkit-scrollbar {
+    display: none;
+  }
+
+  .loan-tab {
+    scroll-snap-align: start;
+  }
+
+  .loan-detail-card {
+    padding: var(--space-5);
+  }
+
+  /* Section 04: Businesses tablet */
+  .biz-card {
+    width: 260px;
+    height: 320px;
+  }
+
+  /* Section 05: About tablet */
+  .about-visual {
+    max-width: 560px;
+  }
+
+  .about-arch {
+    height: 380px;
+  }
+
+  /* Section 06: Why split panel stacks dark over blue */
+  .split-panel {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .split-panel__half--dark,
+  .split-panel__half--blue {
+    padding: var(--space-6);
+  }
+
+  .split-panel__half--dark {
+    padding-bottom: 110px;
+  }
+
+  .split-panel__half--blue {
+    padding-top: 110px;
+  }
+
+  .split-panel__cards {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    margin-block: -84px;
+    z-index: var(--z-card);
+  }
+
+  .cred-card {
+    width: 196px;
+    height: 260px;
+  }
+
+  .cred-card--1 {
+    transform: rotate(-6deg);
+  }
+
+  .cred-card--2 {
+    transform: rotate(6deg);
+    margin-left: -24px;
+  }
+
+  /* Section 07: Numbers 2x2 */
+  .numbers-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: var(--space-6);
+  }
+
+  .number-stat {
+    padding-inline: var(--space-4);
+  }
+
+  .number-stat:nth-child(odd) {
+    padding-left: 0;
+  }
+
+  .number-stat:nth-child(odd) .number-stat__rule {
+    display: none;
+  }
+
+  /* Section 09: Banks tablet width */
+  .bank-photo-card {
+    width: 46vw;
+    min-width: 280px;
+    height: 410px;
+  }
+
+  .bank-card {
+    width: 46vw;
+    min-width: 280px;
+    height: 410px;
+  }
+
+  /* Section 10: Partner spotlight reflows to horizontal heading + slider */
+  .spotlight-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+
+  .spotlight-vertical {
+    writing-mode: horizontal-tb;
+    transform: none;
+    font-size: clamp(2.25rem, 7vw, 3.5rem);
+  }
+
+  .spotlight-portrait-wrap {
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .spotlight-portrait-frame {
+    aspect-ratio: 4 / 3;
+  }
+
+  .spotlight-arrows {
+    position: static;
+    margin-top: var(--space-4);
+    justify-content: flex-start;
+    gap: var(--space-3);
+  }
+
+  /* Section 12: Wider Team stacked overlay card */
+  .team-viewport {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .team-viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  .team-track {
+    transform: none !important;
+  }
+
+  .team-slide {
+    flex: 0 0 90%;
+    scroll-snap-align: start;
+    padding-bottom: 0;
+  }
+
+  .team-slide__overlay {
+    position: static;
+    width: 100%;
+    max-width: 100%;
+    margin-top: var(--space-4);
+    box-shadow: var(--shadow-card);
+  }
+}
+
+/* Mobile (<768px) */
+@media (max-width: 767.98px) {
+  body {
+    padding-bottom: calc(var(--mobile-bar-h) + env(safe-area-inset-bottom, 0px));
+  }
+
+  .topbar__copy,
+  .topbar__divider,
+  .topbar__link--email {
+    display: none;
+  }
+
+  .topbar__inner {
+    justify-content: center;
+  }
+
+  .site-logo__img {
+    height: 34px;
+  }
+
+  .section-header {
+    margin-bottom: 36px;
+    gap: var(--space-4);
+  }
+
+  .mobile-bottom-bar {
+    display: grid;
+  }
+
+  .back-to-top {
+    bottom: calc(var(--mobile-bar-h) + var(--space-4) + env(safe-area-inset-bottom, 0px));
+    right: var(--space-4);
+  }
+
+  /* Section 02: Hero mobile */
+  .hero__ctas {
+    flex-direction: column;
+  }
+
+  .hero__ctas .btn-vsc {
+    width: 100%;
+  }
+
+  .hero__badges-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  .laurel-badge {
+    width: 100%;
+    padding: var(--space-2);
+  }
+
+  .laurel-badge__wreath {
+    width: 100px;
+    height: 92px;
+  }
+
+  .laurel-badge__figure {
+    font-size: 2rem;
+  }
+
+  .hero__float-toggle {
+    grid-column: 1 / -1;
+    justify-self: center;
+  }
+
+  .hero__stage-col {
+    min-height: 380px;
+    align-items: flex-end;
+  }
+
+  .hero-cutout-wrap {
+    width: 240px;
+    height: 320px;
+  }
+
+  .hero-card {
+    width: 200px;
+    min-height: 146px;
+    padding: var(--space-3);
+  }
+
+  .hero-card--left {
+    left: -8px;
+    bottom: 24px;
+    transform: rotate(-8deg);
+  }
+
+  .hero-card--right {
+    right: -8px;
+    bottom: 16px;
+    transform: rotate(8deg);
+  }
+
+  .hero-card__heading {
+    font-size: 1.0625rem;
+  }
+
+  .hero-card__copy {
+    font-size: 0.75rem;
+    margin-bottom: var(--space-2);
+  }
+
+  .hero-card__pill-link {
+    padding: 6px 10px;
+    font-size: 0.75rem;
+    min-height: 36px;
+  }
+
+  /* Section 04: Businesses mobile */
+  .biz-card {
+    width: 230px;
+    height: 290px;
+  }
+
+  .biz-card__pill {
+    font-size: var(--fs-small);
+    padding: 8px 8px 8px 14px;
+  }
+
+  /* Section 05: About mobile */
+  .about-statement {
+    font-size: 1.5rem;
+  }
+
+  .about-arch {
+    height: 320px;
+  }
+
+  .stat-bubble {
+    width: 104px;
+    height: 104px;
+    padding: var(--space-2);
+  }
+
+  .stat-bubble--left {
+    left: -6px;
+    bottom: 24px;
+  }
+
+  .stat-bubble--right {
+    right: -6px;
+    top: 32px;
+  }
+
+  .stat-bubble__num {
+    font-size: 1.625rem;
+  }
+
+  .stat-bubble__label {
+    font-size: 0.6875rem;
+  }
+
+  /* Section 06: Why mobile */
+  .split-panel__half--dark,
+  .split-panel__half--blue {
+    padding: var(--space-5);
+  }
+
+  .split-panel__half--dark {
+    padding-bottom: 84px;
+  }
+
+  .split-panel__half--blue {
+    padding-top: 84px;
+  }
+
+  .split-panel__cards {
+    margin-block: -60px;
+  }
+
+  .cred-card {
+    width: 164px;
+    height: 224px;
+  }
+
+  /* Section 07: Numbers single column mobile */
+  .numbers-grid {
+    grid-template-columns: 1fr;
+    row-gap: 0;
+  }
+
+  .number-stat {
+    padding: var(--space-5) 0;
+    border-top: 1px solid var(--color-line-on-dark);
+  }
+
+  .number-stat:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .number-stat__rule {
+    display: none;
+  }
+
+  .stat-numeral {
+    font-size: 3.5rem;
+  }
+
+  /* Section 09: Banks mobile */
+  .bank-photo-card,
+  .bank-card {
+    width: 78vw;
+    min-width: 260px;
+    height: 380px;
+    padding: var(--space-5);
+  }
+
+  /* Section 13: Form mobile */
+  .enquiry-card {
+    padding: var(--space-5);
+  }
+
+  .enquiry-form__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cta-band__buttons .btn-vsc {
+    width: 100%;
+  }
+
+  /* Section 14: Footer mobile accordions for Loans & Company */
+  .footer-col--accordion .footer-col__heading {
+    display: none;
+  }
+
+  .footer-col--accordion .footer-col__toggle {
+    display: flex;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .footer-col--accordion .footer-col__panel[hidden] {
+    display: none;
+  }
+
+  .footer-col--accordion .footer-links {
+    padding-top: var(--space-3);
+    padding-bottom: var(--space-4);
+  }
+}
