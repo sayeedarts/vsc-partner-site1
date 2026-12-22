@@ -11,34 +11,26 @@
   }
 }
 
-/* Unpinned / Tablet & Below (<1100px or short viewports <700px tall) */
-@media (max-width: 1099.98px), (max-height: 699.98px) {
-  .banks-viewport {
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-  }
-
-  .banks-viewport::-webkit-scrollbar {
-    display: none;
-  }
-
-  .banks-track {
-    padding-bottom: var(--space-3);
-  }
-
-  .bank-photo-card,
-  .bank-card {
-    scroll-snap-align: start;
-  }
-
-  .banks-progress {
-    display: none;
-  }
-
+/* Unpinned / Tablet & Below (<992px or short viewports <620px tall) */
+@media (max-width: 991.98px), (max-height: 619.98px) {
   .slider-dots {
     display: flex;
+  }
+
+  /* Section 03: Unpinned static vertical split-card list on short/narrow screens */
+  .loans-stack {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .loan-stack-card {
+    position: relative;
+    inset: auto;
+    transform: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
   }
 
   /* Section 08 sticky vertical card stack fallback */
@@ -131,8 +123,8 @@
   }
 
   .hero-cutout-wrap {
-    width: 280px;
-    height: 340px;
+    width: 380px;
+    height: 290px;
   }
 
   .hero-card {
@@ -161,35 +153,16 @@
     font-size: var(--fs-micro);
   }
 
-  /* Section 03: Loans unpinned tablet */
-  .loans-stage {
-    min-height: auto;
-    padding: var(--space-4);
+  /* Section 03: Loans tablet split cards */
+  .loan-stack-card {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   }
 
-  .loans-photo-box {
-    min-height: 0;
-    aspect-ratio: 16 / 10;
-    margin-bottom: var(--space-4);
+  .loan-stack-card__media {
+    min-height: 280px;
   }
 
-  .loans-tablist {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
-    padding-bottom: var(--space-2);
-    scrollbar-width: none;
-  }
-
-  .loans-tablist::-webkit-scrollbar {
-    display: none;
-  }
-
-  .loan-tab {
-    scroll-snap-align: start;
-  }
-
-  .loan-detail-card {
+  .loan-stack-card__body {
     padding: var(--space-5);
   }
 
@@ -270,43 +243,13 @@
 
   /* Section 09: Banks tablet width */
   .bank-photo-card {
-    width: 46vw;
-    min-width: 280px;
-    height: 410px;
+    width: 280px;
+    height: 290px;
   }
 
   .bank-card {
-    width: 46vw;
-    min-width: 280px;
-    height: 410px;
-  }
-
-  /* Section 10: Partner spotlight reflows to horizontal heading + slider */
-  .spotlight-grid {
-    grid-template-columns: 1fr;
-    gap: var(--space-5);
-  }
-
-  .spotlight-vertical {
-    writing-mode: horizontal-tb;
-    transform: none;
-    font-size: clamp(2.25rem, 7vw, 3.5rem);
-  }
-
-  .spotlight-portrait-wrap {
-    width: 100%;
-    max-width: 420px;
-  }
-
-  .spotlight-portrait-frame {
-    aspect-ratio: 4 / 3;
-  }
-
-  .spotlight-arrows {
-    position: static;
-    margin-top: var(--space-4);
-    justify-content: flex-start;
-    gap: var(--space-3);
+    width: 280px;
+    height: 290px;
   }
 
   /* Section 12: Wider Team stacked overlay card */
@@ -413,8 +356,9 @@
   }
 
   .hero-cutout-wrap {
-    width: 240px;
-    height: 320px;
+    width: 100%;
+    max-width: 340px;
+    height: 255px;
   }
 
   .hero-card {
@@ -541,12 +485,29 @@
     font-size: 3.5rem;
   }
 
+  /* Section 03: Loans mobile vertical split-card stack */
+  .loan-stack-card {
+    grid-template-columns: 1fr;
+  }
+
+  .loan-stack-card__media {
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+  }
+
+  .loan-stack-card__top {
+    margin-bottom: var(--space-4);
+  }
+
+  .loan-panel__desc {
+    margin-bottom: var(--space-5);
+  }
+
   /* Section 09: Banks mobile */
   .bank-photo-card,
   .bank-card {
-    width: 78vw;
-    min-width: 260px;
-    height: 380px;
+    width: 260px;
+    height: 270px;
     padding: var(--space-5);
   }
 

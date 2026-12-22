@@ -1,0 +1,419 @@
+# HERO STYLES PROMPT — SIX DISTINCT HERO SECTIONS
+## VSC Partners (Venture Studio Capital) · New hero pages, one new CSS file, existing site untouched
+
+Create **six different hero sections**, each on its **own new HTML page** (`hero-styled-1.html` … `hero-styled-6.html`), so they can be compared side by side in the real page context. Each hero is inspired by one of the five supplied hero samples (or is an improved original), uses **one of the six supplied hero content concepts exactly as written**, and is styled by **one new CSS file** (`assets/css/hero-styles.css`).
+
+**Hard rules (non-negotiable):**
+1. **Do not edit `index.html` or any existing HTML, CSS or JS file.** Every change lives in new files (§1).
+2. **Do not touch any existing section.** Each new page is a copy of `index.html` in which **only the hero `<section>` is replaced**; header, top bar, mobile menu, all other sections, footer and script tags stay byte-identical (apart from the three additions listed in §2).
+3. All hero styling goes into the **one new CSS file** `assets/css/hero-styles.css`. Hero-specific interaction goes into one new JS file `assets/js/hero-styles.js` (motion only; every hero must be fully readable and usable with JS disabled).
+4. **Not plain white backgrounds.** Each hero has a designed background (§3). Three are saturated or dark, three are tinted-light with structure (grids, mesh, light beams), never flat `#FFFFFF`.
+5. Copy is taken **verbatim** from the supplied hero content document. Never invent figures, ratings, awards, reviews, rates, approvals or guarantees.
+6. Static HTML, CSS and vanilla JS only (GSAP, ScrollTrigger and Lenis are already loaded by the page). No React, Vue, jQuery, WordPress or PHP. No inline CSS in markup, no inline JS.
+
+---
+
+## 0. ANALYSIS OF THE FIVE SAMPLES (look and feel to reproduce and improve)
+
+| Sample | What it is | Key traits to reproduce | How we improve it |
+|---|---|---|---|
+| **S1: Synox** (purple, centred) | Saturated purple page; small tag pill; very large centred two-line headline; left paragraph + CTA + avatar row; centre phone inside a dark **dome** with an orbiting line; right column of big stats; fine line-art arcs in the corners | Saturated colour field, big centred type, dome/arch stage, orbit line, stat column | Brand blue/navy field; dome holds a **real business photograph in an arch window** (no phone); orbit line draws and a node travels; stats are verified facts only; no avatars or review counts |
+| **S2: DoFi** (blue duotone) | Full-bleed electric-blue duotone photo of people in a glass office; **vertical fluted-glass stripes** over the left half; giant two-line headline; sub-line; two rectangular buttons (white fill, outline) with right-aligned icons; row of 4 services with white line icons along the bottom | Duotone photo, ribbed glass, rectangular buttons, services row | Flutes react to scroll and pointer; services row carries all five loans with descriptions and prefill links; trust bar added; photo is authentic Indian business context, **no handshake** |
+| **S3: Automara** (light grid) | Off-white page with a faint grid; centred headline with coloured accent words; floating UI chips joined by a **dotted path**; hand-written note with a curved arrow; black pill CTA with circle arrow; rating row | Grid backdrop, floating chips, dotted path, handwritten note, pill CTA with circle arrow | Sky-tinted blueprint grid with soft blue glows (not white); the floating chips become the **five loan categories** and double as a **selector** that changes the panel below; no ratings |
+| **S4: NexVera** (split + mosaic) | White split layout; pill badge; headline with a vertical accent bar; CTA + play button; three divider-separated stats; right **mosaic**: photo with badge, gradient stat tile, photo tile, dark wide card | Left text + stats row, right mosaic of unequal tiles, gradient tile, dark card | Dark charcoal ground with blue mesh glow; the dark wide card becomes a **real funding enquiry form**; tiles hold only verified facts |
+| **S5: Opzio** (gradient + card row) | Blue/violet diagonal light streaks; floating pill nav; centred headline; one CTA; a bottom **row of unequal cards** (photo, gradient stat, chart, dark stat, globe) at staggered heights | Diagonal light beams, centred editorial headline, staggered card row | Deep navy with architectural light beams for a luxury, institutional feel; **rotating highlight phrase**; card row = photo, two **service panels**, two trust cards |
+
+**Shared qualities across all six heroes:** a clear value proposition in one glance; one primary and one secondary CTA; the **five funding categories always visible**; trust indicators; a **subtle disclaimer**; depth (layers, light, glass) without clutter; restrained, purposeful motion.
+
+---
+
+## 1. FILES TO CREATE (and nothing else)
+
+```text
+venture-studio-capital/
+├── index.html                    ← DO NOT EDIT
+├── hero-styled-1.html            ← new: Corporate Duotone      (Concept 01, sample S2)
+├── hero-styled-2.html            ← new: Bold Dome              (Concept 02, sample S1)
+├── hero-styled-3.html            ← new: Funding Selector       (Concept 03, sample S3)
+├── hero-styled-4.html            ← new: Enquiry Mosaic         (Concept 04, sample S4)
+├── hero-styled-5.html            ← new: Luxury Architectural   (Concept 05, sample S5)
+├── hero-styled-6.html            ← new: Funding Network        (Concept 06, improved original)
+├── hero-styled-index.html        ← new, optional: plain list of links to the six pages (no scripts)
+├── assets/
+│   ├── css/hero-styles.css       ← new: ALL hero styling (the one new CSS file)
+│   ├── js/hero-styles.js         ← new: hero-only motion and interaction
+│   └── images/hero-styled/       ← new: hero photography (see §8; placeholders until supplied)
+└── tools/
+    ├── image-manifest-hero.json  ← new, optional (from §8)
+    └── make-hero-placeholders.py ← new, optional (§8)
+```
+Everything else (`tokens.css`, `style.css`, `animations.css`, `responsive.css`, `main.js`, `marquee.js`, `animations.js`, `interactions.js`, `components.js`, `vsc-logic.js`, `boot.js`, `index.html`) stays **unchanged**.
+
+---
+
+## 2. HOW TO CREATE EACH NEW HERO PAGE (step by step)
+
+Repeat for N = 1 to 6:
+
+1. **Duplicate** `index.html` as `hero-styled-N.html` **in the same folder** (so all relative paths keep working).
+2. In the copy, make **only these changes**:
+   a. `<head>`: change `<title>` to `Hero style N | VSC Partners`; replace the canonical link with `<meta name="robots" content="noindex" />` (these are review pages); keep every other tag. After the existing `responsive.css` link add:
+      `<link rel="stylesheet" href="assets/css/hero-styles.css" />`
+      (Hero 3 only: optionally add one `<link>` for the Google Font **Caveat** 600, used for a handwritten note; fall back to `cursive`. Hero 5 needs no extra font.)
+   b. `<body>`: change to `<body class="hero-page" data-hero="N">`.
+   c. **Replace the entire existing hero block** (`<section class="hero" id="hero" …> … </section>`, including its bottom ticker) with the new hero markup for that page (§5). The new `<section>` uses `id="hero"` and the classes `hx hx-N` (never the class `hero`, which the existing CSS styles).
+   d. Before `</body>`, after the existing `components.js` tag, add:
+      `<script defer src="assets/js/hero-styles.js"></script>`
+3. **Leave everything else identical:** top bar, header, mobile sheet, `#loans`, `#about`, `#businesses`, `#why-us`, `#numbers`, `#how-it-works`, `#banks`, `#wider-team`, `#faq`, `#enquiry`, footer, mobile bar, back-to-top and all existing script tags.
+4. **Open the page and check the console.** The existing scripts may log warnings (for example GSAP "target not found") because the old hero hooks no longer exist. Warnings are acceptable; **thrown errors are not**. If an existing script throws because of the missing old hero, **do not edit it**: report the exact error and add a guard inside `hero-styles.js` only (for example, define `window.__vscHeroStub` before it runs is not possible, so instead keep the section `id="hero"` and the `data-parallax-layer` attribute names unused). Record the finding in the QA notes.
+5. **Header mode** (see §4.3): the existing header is a solid white bar with a JPG logo. On saturated or dark heroes it is switched to an overlay look by `hero-styles.css` using the `data-hero` attribute; no header HTML changes.
+
+---
+
+## 3. HERO ↔ CONTENT ↔ STYLE MAP
+
+| Page | Concept (copy) | Sample inspiration | Background (not plain white) | Header | Signature interaction |
+|---|---|---|---|---|---|
+| `hero-styled-1.html` | **01** Your Business. Our Funding Expertise. | S2 DoFi | Brand-blue **duotone photo** + fluted glass | overlay | Flutes reveal like blinds, wave with scroll, shift with pointer |
+| `hero-styled-2.html` | **02** Funding the Ambition Behind Every Business. | S1 Synox | Saturated blue → navy gradient, line-art arcs, dot grid | overlay | Dome + arch photo, orbit line with travelling node, growth line, marquee pills |
+| `hero-styled-3.html` | **03** Five Funding Solutions. One Trusted Partner. | S3 Automara | **Sky-tinted blueprint grid** with blue glows | solid | Floating category tiles + selector that swaps description and visual |
+| `hero-styled-4.html` | **04** Financing Your Next Move Starts Here. | S4 NexVera | Charcoal with blue mesh glow and dot grid | solid (dark variant) | Mosaic tiles + working enquiry card |
+| `hero-styled-5.html` | **05** Beyond Loans. Building Financial Possibilities. | S5 Opzio | Deep navy with **diagonal light beams** | overlay (glass) | Rotating highlight phrase, staggered card row |
+| `hero-styled-6.html` | **06** Your Funding Requirements. Our Financial Network. | Improved original | Deep blue radial "network" field | overlay | Interactive node diagram with light pulses |
+
+**Common elements in every hero (from the content document):** the **five categories** visible (Business Loan, Collateral-Free Loan, Working Capital Loan, Project Loan, Equity Funding); trust elements limited to verified items; conversion elements (Apply for Funding / Speak to a Specialist / Call +91 86577 16161); and the **disclaimer** (below).
+
+**Mandatory disclaimer (subtle but always visible, real text, 12–13px, contrast ≥ 4.5:1, in every hero):**
+"All financing facilities are subject to lender assessment, eligibility criteria, documentation and final approval by the respective financial institution."
+
+**CTA destinations (no dead buttons):** primary "Apply…/Explore…/Find…/Start…/Discover…" → `#enquiry` (or `#loans` where stated); "Talk to…/Speak to…/Connect with…" → `#enquiry`; "Call +91 86577 16161" → `tel:+918657716161`. Loan category links → `#loans` with `data-loan="<exact option value>"` so the existing form logic can prefill (values: `Business Loan`, `Collateral-Free Loan`, `Working Capital`, `Project Loan`, `Equity Funding`).
+
+---
+
+## 4. SHARED FOUNDATION (`hero-styles.css`, top of the file)
+
+### 4.1 Tokens (all prefixed `--hx-`; do not rely on existing variable names)
+```css
+:root {
+  --hx-blue: #024F9F;            --hx-blue-600: #0A63C2;       --hx-blue-800: #013A75;
+  --hx-navy-900: #04264D;        --hx-navy-950: #031A38;
+  --hx-ink: #171C24;             --hx-ink-2: #1E2531;
+  --hx-sky-100: #EAF1FB;         --hx-sky-200: #CFE0F5;        --hx-sky-300: #6FA8E8;   /* accessible blue on dark */
+  --hx-red: #EE2329;             --hx-red-600: #D91E24;        --hx-red-700: #B5171C;   /* red-600 = fills with white text */
+  --hx-white: #FFFFFF;
+  --hx-on-dark: #FFFFFF;         --hx-on-dark-muted: rgba(255,255,255,0.82);
+  --hx-line-dark: rgba(255,255,255,0.22);   --hx-line-light: rgba(2,79,159,0.14);
+  --hx-text: #171C24;            --hx-text-muted: #4A5566;    /* ≥ 7:1 on --hx-sky-100 */
+  --hx-font-display: "Urbanist", system-ui, sans-serif;       /* already loaded by the page */
+  --hx-font-body: "Inter", system-ui, sans-serif;             /* already loaded by the page */
+  --hx-radius-sm: 12px; --hx-radius-md: 20px; --hx-radius-lg: 28px; --hx-radius-xl: 36px; --hx-radius-pill: 999px;
+  --hx-shadow-card: 0 1px 0 rgba(255,255,255,0.08) inset, 0 24px 60px rgba(3,26,56,0.28);
+  --hx-shadow-light: 0 20px 50px rgba(2,79,159,0.16);
+  --hx-ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);   --hx-ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --hx-gutter: 20px;   /* ≥768: 32px, ≥1200: 48px */   --hx-header-h: 80px;
+}
+```
+**Colour rules (testable):** red `#EE2329` is for non-text accents and display text ≥ 24px only; **fills behind white text use `--hx-red-600`**; **red never touches blue surfaces** (≥ 24px gap, or a white/charcoal separator); brand blue `#024F9F` is never used as text or thin lines on dark (use `--hx-sky-300`); white text on `--hx-blue` ≈ 8:1; every text block over a photo sits on a scrim that keeps ≥ 4.5:1 against the brightest pixels; the highlighted line is never the only carrier of meaning.
+
+### 4.2 Base and shared components
+- **`.hx`**: `position: relative; overflow: clip; isolation: isolate; color` per hero; min-height `min(100svh, 920px)` (hero 3 and 4 may reach ≈ 1.25 screens; **no hero may exceed ≈ 1.6 screens on mobile**); inner container `.hx__inner` reuses the page rhythm (`max-width: 1280px; margin-inline: auto; padding-inline: var(--hx-gutter)`).
+- **Heading scale (Urbanist 700, `--hx-font-display`):** H1 `clamp(2.5rem, 5.8vw, 5.5rem)` (hero 1 and 2 may go to `6rem`), line-height 1.04, letter-spacing -0.03em; highlighted line `clamp(1.375rem, 2.4vw, 2.25rem)` 600; description Inter 400 `clamp(1.0625rem, 1.25vw, 1.25rem)`, line-height 1.65, max 56ch; eyebrow Inter 600 12–13px, uppercase, tracking .14em.
+- **`.hx-btn`** (shared; never rely on `.btn-vsc`): height 56px (rect variant 64px), padding-inline 28px, Urbanist 700 16px, inline-flex, gap 14px, min target 44×44.
+| Variant | Default | Hover | Active | Focus-visible | Disabled | Loading |
+|---|---|---|---|---|---|---|
+| `.hx-btn--red` | bg `--hx-red-600`, white; trailing 36px white circle with red arrow | bg `--hx-red-700`; circle rotates `45deg`; label roll | scale .98 | 3px outline (`--hx-sky-300` on dark, `--hx-blue` on light), 3px offset | bg rgba(255,255,255,.12) / `#E5E9EF`, text muted | spinner, `aria-busy` |
+| `.hx-btn--white` | bg white, text `--hx-blue`, trailing arrow | bg `#E5EEF9` | scale .98 | outline | n/a | spinner |
+| `.hx-btn--rect-white` / `--rect-outline` (hero 1) | 64px, **radius 2px**, label left + icon right (`justify-content: space-between`), white fill + blue text / 1px white border + white text | fill `#E5EEF9` / bg white + text blue; icon `x 8` | scale .99 | outline | n/a | spinner |
+| `.hx-btn--glass` | bg rgba(255,255,255,.08), 1px `--hx-line-dark`, white | bg rgba(255,255,255,.16) | scale .98 | outline | n/a | n/a |
+| `.hx-btn--ink` | bg `--hx-ink`, white, red-600 circle arrow | bg `--hx-ink-2` | scale .98 | outline | n/a | spinner |
+| `.hx-btn--outline-ink` | transparent, 1.5px `--hx-ink`, ink text | bg ink, white text | scale .98 | outline | n/a | n/a |
+- **`.hx-tag`** (eyebrow pill): inline-flex, gap 10px, padding 8px 16px, 1px border, 8px dot before; tint per hero.
+- **`.hx-trust`**: a list of the three trust indicators (icon + text), with 1px dividers; real `<ul>`.
+- **`.hx-disclaimer`**: the mandatory sentence (see §3).
+- **`.hx-media`** (independent of any legacy image logic): `<figure class="hx-media" data-hx-media><img class="hx-media__img" … data-hx-img /><span class="hx-media__fallback" aria-hidden="true"><i class="fa-regular fa-image"></i><span>hero-styled/01-corporate-meeting.webp</span></span></figure>`. CSS shows the fallback (bg `--hx-ink-2`, subtle diagonal pattern, icon, file path) whenever the image has not loaded or errored; `hero-styles.js` adds `.is-loaded` on `load` and `.is-error` on `error`. Every `<img>` has `width`, `height`, `alt`, `decoding="async"`, and `loading="lazy"` (**only the hero's main photo is `eager` + `fetchpriority="high"`**).
+- **`.hx-pause`**: 40px circular button (`fa-pause`/`fa-play`, `aria-pressed`, `aria-label`) for any continuously moving element (§6).
+- **Link hover:** 1px underline `scaleX 0→1`; every hover has a focus-visible equivalent; hover-only styling lives in `@media (hover:hover)`.
+
+### 4.3 Header modes (CSS only, no HTML edits)
+Open `style.css` and `main.js` once to learn the **exact classes** the existing header uses (`.site-header`, `.site-nav__link`, `.header-phone`, `.site-logo__img`, and the class toggled on scroll, e.g. `.is-scrolled` / `.is-hidden`). Mirror those names in the overrides; do not guess.
+- **`body[data-hero="N"]` with *solid* header (3, 4):** keep the existing white bar unchanged; hero 4 may add a 1px bottom border `--hx-line-dark` only if the hero beneath is dark.
+- **`body[data-hero="N"]` with *overlay* header (1, 2, 5, 6):** at the top of the page the header is `position: absolute` over the hero (z-index above it), background transparent, nav links and phone in white (hover `--hx-sky-200`), the **supplied JPG logo placed in a white rounded pill** (`background: #fff; border-radius: 14px; padding: 6px 10px`) so the logo is never altered or recoloured, and the Apply Now button unchanged. When the existing script marks the header as scrolled, **restore the solid white bar** (same styles as today) so inner sections keep their normal header. The top bar stays charcoal above.
+- Mobile menu sheet and bottom bar are untouched.
+
+### 4.4 Responsive breakpoints
+Mobile `<768px` · Tablet `768–991px` · Desktop `≥992px` · Wide `≥1200px`. Layouts are defined mobile-first in `hero-styles.css`; each hero below gives its desktop, tablet and mobile behaviour. Test 360, 390, 768, 1024, 1280, 1440, 1920 and a 1366×650 viewport. Never allow horizontal page scroll (clip decorative layers). Use `100svh`, never `100vh`.
+
+---
+
+## 5. THE SIX HEROES
+
+### HERO 1 — "CORPORATE DUOTONE" (`hero-styled-1.html`) · Concept 01 · sample S2 (DoFi)
+
+**Character:** corporate, sophisticated, trustworthy, minimal. **Header:** overlay.
+**Background:** full-bleed photo (HS1-01) with a **CSS duotone**: image `filter: grayscale(1) contrast(1.1)`, a `--hx-blue` layer with `mix-blend-mode: multiply` and a `--hx-blue-600` layer with `mix-blend-mode: screen` at 55% so the result reads as saturated brand blue (never baked into the file). A left-to-right scrim `linear-gradient(90deg, rgba(1,42,85,.78) 0%, rgba(1,42,85,.45) 52%, rgba(1,42,85,0) 100%)` guarantees headline contrast. **Fluted glass:** an overlay of **18 vertical flutes** (12 on tablet, 8 on mobile) covering the left 58% of the hero; each flute `flex: 1`, background `linear-gradient(90deg, rgba(255,255,255,.16), rgba(255,255,255,0) 48%, rgba(0,0,0,.22))`, `mix-blend-mode: soft-light`, 1px right edge `rgba(255,255,255,.06)`. A subtle film-grain overlay (CSS noise, 4% opacity).
+**Layout (desktop):** left column (cols 1–7): content; the photo's subjects sit on the right. Bottom: trust bar then services row, full container width.
+**Exact copy:**
+- Eyebrow tag: `CORPORATE FINANCING & FUNDING SOLUTIONS`
+- H1: `Your Business Deserves the Right Financial Backing.` (three deliberate lines: "Your Business" / "Deserves the Right" / "Financial Backing."), followed by a small `--hx-red` square (10px, non-text accent) like the sample's dot.
+- Highlighted line (`--hx-sky-200`, 600): `Funding That Moves You Forward.`
+- Description: `From business expansion to everyday operational requirements, VSC Partners connects businesses with the right financing solutions through a coordinated team of banking, financial and legal specialists.`
+- Primary CTA (`.hx-btn--rect-white`): `Apply for Funding →` (→ `#enquiry`). Secondary (`.hx-btn--rect-outline`): `Talk to a Specialist` + `fa-phone` icon (→ `tel:+918657716161`).
+- Trust statement (Inter 600 14px, uppercase, tracking .08em): `Your Funding Journey. Expertly Guided. Bank-Approved.` `<!-- COMPLIANCE REVIEW: "Bank-Approved" can read as an approval promise; confirm or reword with the client before publishing -->`
+- Trust bar (`.hx-trust`): `13+ Banking Partners` · `11 Financial Specialists` · `End-to-End Loan Assistance` `<!-- VERIFY figures -->`
+- Services row: eyebrow `OUR FUNDING SOLUTIONS` (with a red 8px dot); five items, each an `<a href="#loans" data-loan="…">` with a 44px white line icon (FA: `fa-briefcase`, `fa-unlock`, `fa-coins`, `fa-building`, `fa-chart-pie`), title (Urbanist 700 18px) and one-line description (Inter 400 14px, white 85%, max 3 lines), taken from the document:
+  1. **Business Loan** — Financial support for business development, expansion and operational needs.
+  2. **Collateral-Free Loan** — Explore business financing options without pledging property as collateral, subject to lender eligibility.
+  3. **Working Capital Loan** — Maintain cash flow and manage day-to-day business requirements.
+  4. **Project Loan** — Financing solutions for business projects, infrastructure and expansion initiatives.
+  5. **Equity Funding** — Explore capital-raising opportunities to support business growth.
+- Disclaimer (`.hx-disclaimer`, white 80%) directly under the services row.
+**Image HS1-01** (§8): a corporate meeting in a glass-walled modern office, **backlit figures** at a table with laptops and documents, subjects on the right 45%, calm negative space on the left; **no handshake**.
+**Motion (hero-styles.js, GSAP):**
+- Load timeline: photo `scale 1.15 → 1` + `autoAlpha 0 → 1` (1.6s); **flutes** `scaleY 0 → 1` (origin top), stagger `{ each: 0.035, from: "start" }`, `power4.out`, 1.0s (the photo is revealed like blinds); eyebrow `y 16`; H1 lines `yPercent 110 → 0`, stagger 0.12 (pre-split lines in HTML as `<span class="hx-line"><span class="hx-line__in">`); highlighted line, description, buttons (`clip-path inset(0 100% 0 0) → inset(0)`, stagger 0.12), trust statement and bar `autoAlpha/y`; services hairline `scaleX 0 → 1`, then the five items `y 32`, stagger 0.1.
+- Pointer (`(hover:hover) and (pointer:fine)`, motion allowed): each flute shifts `x = (pointerX − 0.5) × depth(i) × 24px` via `gsap.quickTo` (0.8s), `depth(i) = ((i % 3) − 1) × 0.6 + 0.4`; photo `x ±12px`; reset on leave.
+- Scroll (`scrub: 0.6`, `start: "top top"`, `end: "bottom top"`): photo `yPercent 0 → 8`, `scale 1 → 1.08`; flutes wave `yPercent = sin(i × 0.55) × 10`; text block `y 0 → -30`, `autoAlpha 1 → 0.4`. No pinning.
+- Service item hover/focus: icon `y -4`, row bg `rgba(255,255,255,.08)` (radius 12px, padding 12px), title underline slides in.
+**Responsive:** *Tablet:* H1 56px; buttons in two columns; services in 3 + 2; flutes 12. *Mobile:* order tag → H1 (40px) → highlighted line → description → **two full-width stacked buttons** → trust statement → trust bar (3 compact rows) → "OUR FUNDING SOLUTIONS" label → **horizontal scroll-snap row** of the five items (card width 76%, glass bg, padding 16px) → disclaimer; the photo remains behind the text with a stronger scrim (0.7 → 0.55 overall), flutes 8; pointer effects off. *Reduced motion:* static flutes and photo.
+**Skeleton:**
+```html
+<section class="hx hx-1" id="hero" aria-labelledby="hx1-heading">
+  <div class="hx-1__bg" aria-hidden="true"><figure class="hx-media hx-1__photo" data-hx-media>…</figure><div class="hx-1__scrim"></div><div class="hx-1__flutes"><i></i>×18</div></div>
+  <div class="hx__inner">
+    <span class="hx-tag">CORPORATE FINANCING &amp; FUNDING SOLUTIONS</span>
+    <h1 class="hx-1__title" id="hx1-heading"><span class="hx-line">…</span>…</h1>
+    <p class="hx-1__highlight">Funding That Moves You Forward.</p>
+    <p class="hx-1__desc">…</p>
+    <div class="hx-1__ctas"><a class="hx-btn hx-btn--rect-white" href="#enquiry">…</a><a class="hx-btn hx-btn--rect-outline" href="tel:+918657716161">…</a></div>
+    <p class="hx-1__statement">Your Funding Journey. Expertly Guided. Bank-Approved.</p>
+    <ul class="hx-trust">…</ul>
+    <div class="hx-1__services"><p class="hx-1__services-label">OUR FUNDING SOLUTIONS</p><ul class="hx-1__service-list">…5 × <li><a href="#loans" data-loan="…">…</a></li></ul></div>
+    <p class="hx-disclaimer">All financing facilities are subject to …</p>
+  </div>
+</section>
+```
+
+---
+
+### HERO 2 — "BOLD DOME" (`hero-styled-2.html`) · Concept 02 · sample S1 (Synox)
+
+**Character:** ambitious, contemporary, confident, growth-focused. **Header:** overlay.
+**Background:** `linear-gradient(160deg, var(--hx-blue-600) 0%, var(--hx-blue) 38%, var(--hx-navy-900) 100%)`; **line-art arcs** (inline SVG, white stroke 1px at 12% opacity) in the top-left and top-right corners; a **dot grid** (radial-gradient dots, 5% white, 22px) bottom-left; a **growth line** (an SVG stepped rising polyline across the full width behind the content, white 14% stroke, 2px, with small node circles, **no axis numbers**) per the document's "subtle animated lines representing growth and expansion".
+**Layout (desktop), centred:** tag pill (glass, rectangular radius 6px) → H1 (centred, 3 lines) → highlighted line → three-column stage: **left** (description, primary CTA, secondary link, trust statement), **centre** (the dome), **right** (trust indicators as large numbers). A marquee of five service pills sits along the bottom.
+**Exact copy:**
+- Tag: `FINANCIAL SOLUTIONS FOR AMBITIOUS BUSINESSES`
+- H1: `Big Business Goals Need the Right Funding Partner.`
+- Highlighted line (`--hx-sky-200`, 600, with a small red 10px square after it): `Let's Make Growth Happen.`
+- Description: `Whether you're starting a new project, expanding operations or strengthening cash flow, VSC Partners helps you explore tailored business financing and funding opportunities.`
+- CTAs: primary `.hx-btn--white` `Explore Funding Options →` (→ `#loans`); secondary text link (underline slide, white) `Speak to Our Experts` (→ `#enquiry`).
+- Trust statement: `Multiple Funding Solutions. One Dedicated Financial Partner.`
+- Right column trust indicators (stat style: figure Urbanist 700 `clamp(2.5rem, 4.5vw, 4rem)`, label Inter 500 15px): **13+** `Banking Partners` · **11** `Financial Specialists` · (text item, Urbanist 600 22px) `Business-Focused Financial Solutions` `<!-- VERIFY figures -->`
+- Service pills (marquee): `Business Loan – Finance Your Business Growth` · `Collateral-Free Loan – Funding Without Property Security` · `Working Capital Loan – Strengthen Business Cash Flow` · `Project Loan – Finance Your Next Big Project` · `Equity Funding – Explore Growth Capital`; each pill is an `<a href="#loans" data-loan="…">` with an icon.
+- Disclaimer under the marquee.
+**The dome:** a semicircle (`border-radius: 999px 999px 0 0`, width `min(640px, 46vw)`, height half its width), bg `--hx-navy-950` with a 1px `--hx-line-dark` edge, a few faint vertical bar silhouettes inside (decorative, 6% white, no data). In front, an **arch window** (`border-radius: 999px 999px 24px 24px`, width 62% of the dome, aspect 4:5, overflow hidden, 2px white 30% border) holding the photo HS2-01 (**an authentic Indian entrepreneur inside a real operating facility**). An **orbit line** (SVG ellipse around the arch, stroke `--hx-sky-200` 2px, dashed) with a **travelling node** (10px circle, white; red 6px core is allowed as a non-text accent) moves along it.
+**Image HS2-01** (§8).
+**Motion:**
+- Load: background arcs `strokeDashoffset 1 → 0` (1.4s); tag; H1 lines mask reveal (stagger 0.12); highlighted line; dome `scale 0.8 → 1`, `y 60 → 0` (1.1s `power3.out`); arch photo `clip-path inset(100% 0 0 0 round 999px 999px 24px 24px) → inset(0 round …)` (1.2s `power4.inOut`) with inner `scale 1.2 → 1`; orbit line draws (1.6s) and the node starts looping (`duration 8s`, `ease: "none"`, `repeat: -1`, position from `path.getPointAtLength`); growth line draws left → right (2s) while its nodes pop (`scale 0 → 1`, stagger 0.1); stats count `0 → target` (`snap: 1`, 1.6s); description and CTAs `y 24`, stagger 0.1.
+- Marquee: service pills scroll left (`xPercent 0 → -50`, 50s, linear, loop, duplicate set `aria-hidden`), **speed couples to scroll velocity** (`timeScale = 1 + clamp(|v|/800, 0, 3)`, easing back over 0.8s), pause on hover/focus, `.hx-pause` control visible (§6).
+- Pointer (`fine`): dome parallax `depth 0.03`, arch photo `0.06`, growth-line nodes `0.1`; reset on leave.
+- Scroll (`scrub: 0.6`): dome `yPercent 0 → -10`, orbit line rotates `0 → 25°`, growth line draws further (`strokeDashoffset` linked to progress), headline `y 0 → -40` and fades to 0.4.
+**Responsive:** *Tablet:* dome 420px centred; description + CTAs below; stats as a three-column row under the dome. *Mobile:* H1 40px; dome 300px (photo arch 60%); order tag → H1 → highlighted line → dome → description → stacked full-width CTAs → trust statement → stats in a three-column compact row → marquee (pills 14px) → disclaimer; orbit and growth lines simplified (arcs hidden). *Reduced motion:* static orbit, no node, static marquee (manual scroll).
+**Skeleton:** `<section class="hx hx-2">` → `.hx-2__bg` (arcs, dots, growth-line SVG) · `.hx__inner` → tag, `<h1>`, highlight, `.hx-2__stage` (`.hx-2__left`, `.hx-2__dome` > `.hx-media` arch + orbit SVG, `.hx-2__right` stats list) · `.hx-2__marquee` (`role="region" aria-label="Funding solutions"`, track + duplicate, `.hx-pause`) · `.hx-disclaimer`.
+
+---
+
+### HERO 3 — "FUNDING SELECTOR" (`hero-styled-3.html`) · Concept 03 · sample S3 (Automara)
+
+**Character:** clear, informative, interactive, conversion-focused. **Header:** solid (existing white bar).
+**Background (not white):** base `--hx-sky-100` (#EAF1FB); a **blueprint grid** (two repeating linear-gradients, 1px lines `rgba(2,79,159,.08)` every 48px, masked to fade out at the edges); two large blurred blue glows (`radial-gradient`, `rgba(2,79,159,.16)` top-right, `rgba(60,139,224,.14)` bottom-left); a thin diagonal sheen. Text is dark ink; accent is brand blue (the sample's green).
+**Layout (desktop), centred:** eyebrow (with a 36px line before it, like the sample) → H1 (2 lines, centred) → handwritten highlight + curved arrow → description → CTAs → trust statement + trust row → **selector**: five tabs → **selector panel**. Floating **category tiles** sit around the headline: three at the left, two at the right.
+**Exact copy:**
+- Eyebrow: `BUSINESS FINANCING MADE SIMPLER`
+- H1: `The Right Funding Solution for Every Business Need.` ("Funding Solution" in `--hx-blue`)
+- Highlight (handwritten note in Caveat 600 28px, `--hx-blue`, rotated -3°, with a hand-drawn SVG arrow curving down to the primary CTA): `One Partner. Multiple Possibilities.`
+- Description: `Every business has different financial requirements. VSC Partners brings together multiple financing options to help businesses access funding for operations, expansion, projects and long-term growth.`
+- CTAs: primary `.hx-btn--ink` `Find Your Funding Solution` + red-600 circle arrow (→ scrolls to the selector below inside the hero, then `#loans`); secondary `.hx-btn--outline-ink` `Talk to Our Team` + down-arrow circle (→ `#enquiry`).
+- Trust statement: `From Financial Consultation to Loan Disbursement.`
+- Trust row (`.hx-trust`, ink text): `13+ Banking Partners` · `11 Financial Specialists` · `Multiple Financing Categories` `<!-- VERIFY figures -->`
+- Disclaimer under the panel (muted ink).
+**Floating category tiles (decorative controls):** five 64px rounded-square tiles (`--hx-radius-md`, white bg, 1px `--hx-line-light`, `--hx-shadow-light`) with FA icons (`fa-briefcase`, `fa-unlock`, `fa-coins`, `fa-building`, `fa-chart-pie`), positioned around the headline (left cluster 3, right cluster 2), joined by a **dotted SVG path** (stroke `--hx-blue` 35%, dash 2 8). Each tile is a `<button>` that **selects the matching tab** (`aria-label="Show Collateral-Free Loan"`); the selected tile fills `--hx-blue` with a white icon. Tiles float (see motion). They are also reachable as the tabs below, so removing them loses nothing.
+**Selector (the core of this hero):** `role="tablist"` of five numbered tabs (`01 Business Loan` … `05 Equity Funding`; pill, height 48px, white bg, 1px `--hx-line-light`; selected: `--hx-blue` bg + white). Below, a `role="tabpanel"` **panel** (white card, `--hx-radius-xl`, `--hx-shadow-light`, grid 5/7, padding 24px): left text (number + title in Urbanist 700 28px, description Inter 400 17px, `.hx-btn--red` `Apply now` with `data-loan`), right **image** (aspect 4:3, radius `--hx-radius-lg`). Content (from the document):
+| # | Title | Description | Image |
+|---|---|---|---|
+| 01 | Business Loan | Financial support for business development, expansion and operational needs. | HS3-01 (new) |
+| 02 | Collateral-Free Loan | Explore business financing options without pledging property as collateral, subject to lender eligibility. | existing `assets/images/loans/collateral-free-loan.webp` |
+| 03 | Working Capital Loan | Maintain cash flow and manage day-to-day business requirements. | existing `assets/images/loans/working-capital.webp` |
+| 04 | Project Loan | Financing solutions for business projects, infrastructure and expansion initiatives. | existing `assets/images/loans/project-loan.webp` |
+| 05 | Equity Funding | Explore capital-raising opportunities to support business growth. | existing `assets/images/loans/equity-funding.jpg` |
+**Selection behaviour:** the first tab is selected by default (the panel is never empty); hover (fine pointer, 120ms intent), click, tap, floating-tile click, or arrow keys (Left/Right/Home/End per the tabs pattern) change the selection. On change: the image wipes (`clip-path inset(0 0 0 100%) → inset(0)`, 0.6s `power4.inOut`, inner `scale 1.12 → 1`), the title/description mask-roll (0.4s), the selected tab's underline slides, the matching floating tile highlights and the dotted path pulses toward it; an `aria-live="polite"` region announces "Showing Project Loan". No autoplay. Hover alone must not trap touch users: touch selects on tap.
+**Motion:** load: grid and glows fade; eyebrow line `scaleX`; H1 lines mask-rise; note `autoAlpha` + arrow path draw (`strokeDashoffset`, 0.9s); tiles pop (`scale 0 → 1`, `back.out(1.8)`, stagger 0.08) then **float** (`y ±8px`, `rotation ±2°`, `sine.inOut`, yoyo, 4–6s, offset phases; pausable with `.hx-pause`); dotted path draws; tabs and panel rise (`y 40`). Scroll (`scrub: 0.5`): grid `backgroundPositionY` drifts, tiles parallax (`yPercent` ±10 by depth). Pointer (`fine`): tiles repel slightly from the pointer (max 14px, `quickTo`).
+**Responsive:** *Tablet:* tiles shrink to 52px and hug the headline corners; panel stacks image under text. *Mobile:* tiles hidden (the tabs remain); tabs become a **horizontal scroll-snap row** (min 44px tall chips); panel stacked (image 16:10); CTAs stacked and full width; hero ≈ 1.4 screens. *Reduced motion:* no floating, instant swaps.
+**Skeleton:** `.hx-3__bg` (grid, glows) · `.hx__inner` · eyebrow · `<h1>` · `.hx-3__note` (script note + arrow SVG) · description · `.hx-3__ctas` · statement · `.hx-trust` · `.hx-3__tiles` (5 buttons + dotted-path SVG) · `.hx-3__tabs[role=tablist]` · `.hx-3__panel[role=tabpanel]` (5 panels in the DOM, inactive `hidden`) · `.hx-disclaimer`.
+
+---
+
+### HERO 4 — "ENQUIRY MOSAIC" (`hero-styled-4.html`) · Concept 04 · sample S4 (NexVera)
+
+**Character:** action-oriented, accessible, professional, lead-generation focused. **Header:** solid (white bar; add a 1px bottom `--hx-line-dark` if the hero beneath is dark).
+**Background (not white):** `--hx-ink` charcoal with a **blue mesh glow** (two blurred radial blobs: `rgba(2,79,159,.55)` top-right, `rgba(60,139,224,.25)` bottom-left) and a faint **dot grid** (24px, 6% white). Text white.
+**Layout (desktop):** `grid 6/6`, gap 56px, align centre. **Left:** content + stats row. **Right:** mosaic (3 rows): wide photo tile; gradient tile + photo tile; the **application card** (full width).
+**Exact copy (left):**
+- Tag (blue-tinted pill, `rgba(111,168,232,.14)` bg, `--hx-sky-300` text, with dot): `YOUR BUSINESS FUNDING PARTNER | MUMBAI`
+- H1 (two lines separated by a **vertical accent bar**, 4px × 64px `--hx-sky-300`, that animates `scaleY` between the lines like the sample): `Need Funding for Your Next Business Move?` (line 1 "Need Funding for", bar, line 2 "Your Next Business Move?" with "Business Move?" in `--hx-sky-300`)
+- Highlighted line (italic 600): `Let's Find the Right Way Forward.`
+- Description: `Whether you need capital to manage operations, expand your business or execute a major project, our specialists help you navigate available financing options and connect with suitable lending partners.`
+- CTAs: primary `.hx-btn--red` `Apply for a Business Loan →` (→ `#enquiry`); secondary: a 56px circular `fa-phone` button + label `Call +91 86577 16161` (`tel:`), like the sample's play button.
+- Trust statement: `Expert Assistance. Multiple Banking Connections. End-to-End Support.`
+- **Stats row** (three, 1px vertical dividers, figure Urbanist 700 40px white, label Inter 500 14px white 80%): **13+** `Banks in Our Network` · **11** `Specialists on the Team` · `Dedicated Funding Assistance` (text) `<!-- VERIFY -->`
+- **Quick-access chips** (five, `<a href="#loans" data-loan>` pills, 1px `--hx-line-dark`, white 14px): Business Loan · Collateral-Free Loan · Working Capital Loan · Project Loan · Equity Funding.
+- Disclaimer under the chips.
+**Mosaic (right):**
+- Tile A (wide, aspect 16:7, radius `--hx-radius-lg`): photo HS4-01 with a white pill badge top-left: `fa-circle-check` + `Mumbai-Based Loan Partner` (a supplied trust element).
+- Tile B (left, gradient): `linear-gradient(135deg, var(--hx-blue) 0%, var(--hx-blue-600) 100%)`, white text, an icon square, headline `Multiple Banking Connections` (Urbanist 700 24px) and `Banking, CA and Legal Expertise` (Inter 14px) (supplied trust elements). **No invented percentages.**
+- Tile C (right): photo HS4-02 with a small chip `Project Loan`.
+- **Application card** (full width, bg `--hx-ink-2`, 1px `--hx-line-dark`, radius `--hx-radius-lg`, padding 24px): heading `Start Your Funding Enquiry` (Urbanist 700 22px) and four fields in a 2×2 grid (labels are real, visible, Inter 500 13px white 85%):
+  | Field | Type | Required | Notes |
+  |---|---|---|---|
+  | Funding Requirement | text, placeholder-free, helper "e.g. amount or purpose" is **not** shown as placeholder; label only | Yes | `autocomplete="off"` |
+  | Business Name | text, `autocomplete="organization"` | No | |
+  | Contact Number | `type="tel"`, `inputmode="numeric"`, `autocomplete="tel-national"` | Yes | `^(\+91[\s-]?)?[6-9]\d{9}$`; helper "We will call you on this number." |
+  | Preferred Funding Solution | `<select>` | Yes | Business Loan · Collateral-Free Loan · Working Capital Loan · Project Loan · Equity Funding · Not sure |
+  plus a compact consent checkbox (`I agree that Venture Studio Capital may call me about my enquiry. Read our <a href="privacy-policy.html">Privacy Policy</a>.`, required), a hidden honeypot field (`website`, `tabindex="-1"`), and the submit button `Get Started →` (`.hx-btn--red`, full width, 56px). Fields: dark glass (bg rgba(255,255,255,.06), 1px `--hx-line-dark`, white text, 16px minimum); focus: 3px `--hx-sky-300` ring; error: border and message `#FF9A9E` with an icon, `aria-describedby`, `aria-invalid`.
+  **Behaviour:** validate on blur and submit; on error focus the first invalid field and announce "Please fix N fields" (`aria-live="assertive"`); on valid submit, `fetch` POST to `data-endpoint=""` **[PLACEHOLDER: same backend as the main form; not supplied]** with the button in a loading state; **success** replaces the card body with `fa-circle-check` + `Thank you. We will call you back.` + `Our team will call you on the number you shared.` + the `tel:` link (focus moves to the heading); **error** shows a `role="alert"` banner `We could not send your request. Please call +91 86577 16161.` with Retry. Nothing is stored client-side. While the endpoint is empty, the success state is shown only after a 600ms simulated delay **and** a visible HTML comment `<!-- PLACEHOLDER: no backend -->`.
+**Images:** HS4-01 (consultation, 16:9), HS4-02 (expansion detail, 1:1) (§8).
+**Motion:** load: glows fade; tag; H1 line 1 reveal → the accent bar `scaleY 0 → 1` (0.5s) → line 2 reveal; highlighted line; description; buttons; stats row stagger with counters (`snap: 1`, 1.4s); chips stagger; mosaic tiles enter in sequence A → B → C → card (`y 48 → 0`, `clip-path inset(0 0 100% 0) → inset(0)` for the photos, stagger 0.12); gradient tile icon pulses once. Pointer (`fine`): tiles tilt ±4° toward the pointer (`quickTo`, 0.5s), photo inner `scale 1.04`; form card does **not** tilt. Scroll (`scrub: 0.5`): mosaic tiles parallax at different `yPercent` (A -4, B 6, C -8), left block `y 0 → -24`. Field focus: a 2px `--hx-sky-300` underline sweeps in (0.3s).
+**Responsive:** *Tablet:* content first, mosaic below (tiles A, then B + C in a row, card full width). *Mobile:* order tag → H1 (38px) → highlighted line → description → stacked CTAs → stats (compact, 3 columns) → chips (wrap) → **application card first in the mosaic** (so the form is reachable above the photos) → tile A → B + C stacked; form fields single column; numeric keypad for mobile; hero ≈ 1.6 screens max. *Reduced motion:* static, instant states.
+**Skeleton:** `.hx-4__bg` · `.hx__inner > .hx-4__grid` → `.hx-4__left` (tag, `<h1>` with `.hx-4__bar`, highlight, desc, ctas, statement, `.hx-4__stats`, `.hx-4__chips`, disclaimer) · `.hx-4__mosaic` (`.hx-4__tile--a`, `--b`, `--c`, `form.hx-4__card#hx-enquiry-form[data-endpoint]`).
+
+---
+
+### HERO 5 — "LUXURY ARCHITECTURAL" (`hero-styled-5.html`) · Concept 05 · sample S5 (Opzio)
+
+**Character:** premium, institutional, elegant, authoritative; restrained motion. **Header:** overlay (glass).
+**Background:** `linear-gradient(180deg, var(--hx-navy-900) 0%, var(--hx-navy-950) 100%)`; **three diagonal light beams** (skewed `-18deg`, widths 22%, 14%, 9%, `linear-gradient(90deg, transparent, rgba(111,168,232,.16), transparent)`, 1px edge highlights) sweeping from top-left to bottom-right behind the content; a fine noise overlay (3%); a faint **architectural line drawing** (inline SVG of an abstract tower grid, 1px strokes at 6% white) at the top-right. The page should feel like an established advisory firm.
+**Layout (desktop):** centred column (max 980px) for text, then a **staggered row of five cards** (Opzio style) spanning the container.
+**Exact copy:**
+- Eyebrow (three segments separated by thin dividers, tracking .16em): `CORPORATE FINANCE | BUSINESS FUNDING | EQUITY SOLUTIONS`
+- H1 (centred, 3 lines, Urbanist 700): `More Than Financing. A Partner in Your Business Journey.` ("More Than Financing." / "A Partner in" / "Your Business Journey.")
+- **Highlighted rotating phrase** (Urbanist 600, `clamp(1.75rem, 3.2vw, 3rem)`, `--hx-sky-300`): static text `Capital for What's Next.`; with JS it cycles through **Capital for Growth. → Capital for Expansion. → Capital for Opportunity. → Capital for What's Next.** (slot-machine roll, 0.7s, every 3.2s). The static sentence is always in the DOM as real text (`<span class="hx-5__phrase-static">`) and the animated stack is `aria-hidden`; there is **no `aria-live`** announcement.
+- Description: `At VSC Partners, we bring banking relationships, financial expertise and professional guidance together to help businesses navigate their funding requirements — from working capital and business loans to project financing and equity funding.`
+- CTAs: primary `.hx-btn--red` `Discover Our Solutions →` (→ `#loans`); secondary `.hx-btn--glass` `Connect With Our Experts` (→ `#enquiry`).
+- Trust statement: `Bankers, Chartered Accountants and Legal Professionals Working Together.`
+- Disclaimer under the card row.
+**Card row (five cards, staggered vertical offsets 0 / 32px / -16px / 32px / 0, radius `--hx-radius-lg`, equal widths on desktop):**
+1. **Photo card** (aspect 3:4): HS5-01 (advisory team in a modern boardroom) with a glass chip bottom-left `Banking · Chartered Accountants · Legal`.
+2. **Service panel A** (glass: bg rgba(255,255,255,.07), 1px `--hx-line-dark`): label `BUSINESS FINANCING`; three links: Business Loan · Collateral-Free Loan · Working Capital Loan (each `<a href="#loans" data-loan>` with a chevron).
+3. **Trust card** (gradient `--hx-blue` → `--hx-blue-600`, white): `13+` `Banking Partners` with an abstract concentric-rings graphic (SVG, no data). `<!-- VERIFY -->`
+4. **Service panel B** (glass): label `GROWTH & PROJECT FUNDING`; two links: Project Loan · Equity Funding.
+5. **Trust card** (photo bg HS5-02 architecture, dark scrim): `11` `Financial Specialists` + `Integrated Financial Expertise`. `<!-- VERIFY -->`
+(No red inside the blue gradient card; keep ≥ 24px between red and blue shapes.)
+**Images:** HS5-01 (3:4), HS5-02 (3:4, decorative, `alt=""`) (§8).
+**Motion (restrained):** load: beams fade in and drift `x 60px → 0` (1.8s `power2.out`); eyebrow; H1 lines mask-rise (stagger 0.14, 1.1s); phrase block `autoAlpha`; description, CTAs; cards rise `y 60 → 0` with stagger 0.1 (1.0s `power3.out`), photos `clip-path inset(100% 0 0 0) → inset(0)`. **Phrase rotator:** a vertical stack of four lines in an overflow-hidden slot (`height: 1.2em`); every 3.2s the stack `yPercent` moves one line with `power3.inOut` (0.7s), looping seamlessly (duplicate first line at the end); controlled with `.hx-pause` (visible beside the phrase), paused offscreen, on hover/focus within the phrase, and under reduced motion (shows the static line). Pointer (`fine`): beams shift `x ±20px` by depth; cards `y ±6px` parallax. Scroll (`scrub: 0.6`): beams `xPercent` drift, cards rise slightly at different rates (staggered offsets widen by 16px), text `y 0 → -30`. Card panel link hover: chevron `x 6`, text white, row bg `rgba(255,255,255,.08)`.
+**Responsive:** *Tablet:* cards in a 2 + 2 + 1 grid (offsets removed). *Mobile:* text first (H1 38px, phrase 24px), stacked CTAs, trust statement, then the five cards as a **horizontal scroll-snap row** (card width 80%, no offsets) with dots; photo cards keep faces visible (`object-position` tuned); disclaimer below. *Reduced motion:* static beams, static phrase.
+**Skeleton:** `.hx-5__bg` (beams ×3, tower SVG, noise) · `.hx__inner` → eyebrow (`<p>` with three `<span>`), `<h1>`, `.hx-5__phrase` (static span + `aria-hidden` rotator + `.hx-pause`), desc, ctas, statement · `.hx-5__cards` (5 × `.hx-5__card`) · `.hx-disclaimer`.
+
+---
+
+### HERO 6 — "FUNDING NETWORK" (`hero-styled-6.html`) · Concept 06 · improved original
+
+**Character:** modern, technology-inspired, structured, trustworthy. **Header:** overlay.
+**Background:** `radial-gradient(1100px 700px at 72% 42%, var(--hx-blue-600) 0%, var(--hx-blue) 38%, var(--hx-navy-950) 82%)`; a faint **hex or dot lattice** (SVG pattern, 7% white); a thin vertical light streak at 12%, 28%, 44% (1px, 14% white, decorative); noise 3%.
+**Layout (desktop):** `grid 5/7`, align centre. **Left:** content. **Right:** the network diagram.
+**Exact copy (left):**
+- Tag (glass): `CONNECTED TO MULTIPLE BANKING PARTNERS`
+- H1: `Connecting Businesses to the Right Funding Opportunities.`
+- Highlighted line (`--hx-sky-200`, 600): `Finance That Fits Your Business.`
+- Description: `With an established network of banking partners and a multidisciplinary team of financial specialists, VSC Partners helps businesses explore financing solutions aligned with their requirements.`
+- CTAs: primary `.hx-btn--red` `Start Your Funding Journey →` (→ `#enquiry`); secondary `.hx-btn--glass` `Speak to a Funding Expert` (→ `#enquiry`).
+- Trust statement: `One Coordinated Team. Multiple Financing Opportunities.`
+- Trust row (`.hx-trust`): `13+ Banking Partners` · `11 Financial Specialists` · `Financial & Legal Expertise` `<!-- VERIFY -->`
+- Disclaimer under the trust row.
+**Network diagram (right, `viewBox="0 0 640 640"`, container aspect 1:1, max 640px):**
+- **Hub (centre, 150px circle):** white fill holding the existing logo image (`assets/aistudio/vsc-partner-logo_cda767df.jpg`, `object-fit: contain`, **unaltered**, alt "Venture Studio Capital Partners"), a 2px `--hx-sky-300` ring, soft outer glow (static).
+- **Five category nodes** at radius 230px around the hub (angles -90°, -18°, 54°, 126°, 198°): each node is a **button/link** (96px glass circle, 1px `--hx-line-dark`, white icon 30px; FA icons as in Hero 1) with an outside **label chip** (Inter 600 14px, glass pill) giving title and descriptor:
+  1. **Business Loan** — For Business Development
+  2. **Collateral-Free Loan** — For Eligible Unsecured Funding
+  3. **Working Capital Loan** — For Operational Cash Flow
+  4. **Project Loan** — For Project Development
+  5. **Equity Funding** — For Business Growth Capital
+- **Connection lines:** hub → each node (stroke `--hx-sky-300` 55%, 1.5px, `pathLength="1"`), plus an **outer dotted ring** (r 300, stroke white 25%, dash 2 10) carrying **small bank-partner nodes** (decorative 8px dots, count not meant to equal 13) with a label `Banking partners` (Inter 600 12px, uppercase) and a small badge node `Financial & legal specialists` linked to the hub by a short line (supplied trust elements). Decorative SVG parts are `aria-hidden`; **nodes and labels are real HTML positioned over the SVG** so they stay accessible.
+- **Light pulses:** three 6px white dots travel along random hub → node paths (`duration 2.6s`, `ease: "none"`, `repeat: -1`, staggered), position from `path.getPointAtLength`.
+- **Detail card** (bottom-left of the diagram, glass, radius 20px, padding 16px 18px, width 260px): shows the selected node's title, descriptor and an `Apply now` link (`data-loan`); default shows **Business Loan**. Selecting a node (hover with 120ms intent on fine pointers, click, tap, focus) highlights it (fills `--hx-blue`, white ring, line brightens), updates the card (mask-roll 0.4s) and announces via `aria-live="polite"`.
+**Motion:** load: lattice fade; tag; H1 lines mask-rise; hub `scale 0 → 1` (`back.out(1.6)`, 0.8s); lines draw outward (`strokeDashoffset 1 → 0`, stagger 0.12, 1.0s); nodes pop (`scale 0 → 1`, `back.out(1.8)`, stagger 0.1) and labels fade; outer ring draws (1.4s); detail card `y 24`; pulses start at 2.2s. Pointer (`fine`): a soft radial highlight follows the pointer over the diagram (CSS variable, rAF); nodes shift toward the pointer (max 10px, `quickTo`). Scroll (`scrub: 0.6`): the diagram group `rotation 0 → 40°` while each node counter-rotates (`-40°`) so labels stay upright; lines glow brighter; left text `y 0 → -30`. Pulses and rotation are pausable (`.hx-pause`) and stop offscreen.
+**Responsive:** *Tablet:* diagram below the text at 480px, labels 13px. *Mobile (<768px):* the diagram is **replaced by a simplified layout**: hub (110px) on top, then the five categories as a 2-column list of glass cards (icon, title, descriptor, `Apply now` link) joined to the hub by a single vertical connector line; the outer ring and pulses are hidden; the detail card is not needed. Hero ≈ 1.5 screens. *Reduced motion:* static diagram, fully drawn, no pulses or rotation.
+**Skeleton:** `.hx-6__bg` · `.hx__inner > .hx-6__grid` → `.hx-6__left` (…) · `.hx-6__network` (`<svg aria-hidden>` lines + ring, `.hx-6__hub`, 5 × `.hx-6__node` (`<a href="#loans" data-loan>` + label), `.hx-6__detail[aria-live]`, `.hx-pause`) · `.hx-6__list` (mobile-only list of the same five items).
+
+---
+
+## 6. MOTION RULES (apply to every hero; implemented in `assets/js/hero-styles.js`)
+
+- Wrap everything in one `DOMContentLoaded` initialiser that reads `document.body.dataset.hero` and runs only that hero's function. Use `gsap.matchMedia()` with conditions `motion` (`prefers-reduced-motion: no-preference`), `reduce`, `fine` (`(hover:hover) and (pointer:fine)`), `desktop` (`min-width: 992px`). Under `reduce`: **no transforms, no loops, no pointer effects**; show every final state.
+- Animate only `transform`, `opacity`, `clip-path`, `stroke-dashoffset`, `color`. No layout properties, no animated blur. `will-change` only during tweens.
+- Initial hidden states are set **in CSS** under `html.js:not(.reduced-motion)` if those classes exist; otherwise via the script before first paint (first line of the init). Without JS the hero shows its final state.
+- Line-mask reveals use headings **pre-split in the HTML** (`.hx-line > .hx-line__in`); do not use SplitText.
+- Continuous motion (hero 2 marquee and node, hero 3 floats, hero 5 phrase rotator, hero 6 pulses/rotation) has a visible **`.hx-pause`** button (WCAG 2.2.2), pauses offscreen (`ScrollTrigger` `onToggle`) and on hidden tabs, and pauses on focus within the moving element.
+- Scroll effects use `ScrollTrigger` with `scrub` and **no pinning** in any hero. Call `ScrollTrigger.refresh()` after fonts and images load.
+- Hero images and glows are not animated with `filter`. The 18-flute overlay animates as **one batched timeline** and is killed when the hero leaves the viewport.
+- Low-end fallback: if `navigator.hardwareConcurrency <= 2` or `saveData` is on, drop pointer parallax, floats, pulses and velocity coupling.
+- Cleanup: every `matchMedia` context returns a revert; listeners are removed on `pagehide`.
+
+---
+
+## 7. ACCESSIBILITY, PERFORMANCE AND COMPLIANCE
+
+**Accessibility (pass/fail):** one `<h1>` per page (the hero's); logical heading order; all five categories are real links in DOM order; every interactive control reachable by keyboard with a visible ≥ 3px focus ring; tabs (hero 3) and node selection (hero 6) follow the correct patterns; text over photos sits on a scrim and passes 4.5:1; decorative layers (`flutes`, `beams`, `arcs`, `tiles' dotted path`, `orbit`) are `aria-hidden`; the hero photo (HS1-01, HS2-01) has meaningful alt text and decorative photos use `alt=""`; no text inside images; reduced motion honoured; touch targets ≥ 44×44; the form in hero 4 has real labels, error association and success announcements; nothing is hover-only; the disclaimer is real visible text at every breakpoint.
+**Performance:** LCP element is the H1 or the single eager photo (≤ 180 KB WebP, explicit size); other images lazy; no new webfonts except optional Caveat on hero 3; CSS `contain: paint` on each hero; animation budget ≤ 14 concurrent tweens; CLS < 0.05; hero JS < 12 KB unminified per hero function set.
+**Compliance (content):** copy is verbatim from the supplied document; **no guaranteed approval, disbursement or rates**; final approval is by the lender; "13+ Banking Partners", "11 Financial Specialists", "Multiple Financing Categories" and similar are **unverified** and carry `<!-- VERIFY -->` comments; use "banking partners" only where the relationship is accurate; **flag `Bank-Approved` (Hero 1) for client review**; keep one consistent product-name set (`Working Capital Loan` and `Project Loan` in the heroes; the loans section uses `Working Capital` in its own copy, so mark `<!-- Naming: Working Capital vs Working Capital Loan, confirm site-wide -->`).
+
+---
+
+## 8. IMAGE MANIFEST AND PLACEHOLDERS
+
+All new images live in `assets/images/hero-styled/`. **Existing images are reused where available.** Until real photos exist, the `.hx-media` fallback shows a labelled placeholder; optionally generate real placeholder files with the script below so the `<img>` tags are final.
+
+| ID | Hero | File | W×H | Ratio | Subject / art direction | Alt text | Loading |
+|---|---|---|---|---|---|---|---|
+| HS1-01 | 1 | `hero-styled/01-corporate-meeting.webp` | 2400×1350 | 16:9 | Indian entrepreneur meeting finance consultants in a modern glass-walled office, **backlit figures**, laptops and documents visible, natural daylight; subjects on the right 45%, calm space on the left; no handshake, no text or logos. | "Indian entrepreneur and finance consultants discussing business funding in a modern office" | eager, `fetchpriority="high"` |
+| HS2-01 | 2 | `hero-styled/02-entrepreneur-facility.webp` | 1200×1500 | 4:5 | Authentic Indian entrepreneur standing inside a real operating facility (factory or commercial premises), natural confident pose, daylight; face in the central 60%. | "Indian entrepreneur standing inside an operating business facility" | eager |
+| HS3-01 | 3 | `hero-styled/03-business-loan.webp` | 1000×750 | 4:3 | Business owner reviewing expansion plans with an advisor at a desk; documents unreadable. | "Business owner reviewing expansion plans with a finance advisor" | lazy |
+| HS3-02 to 05 | 3 | *existing* `assets/images/loans/collateral-free-loan.webp`, `working-capital.webp`, `project-loan.webp`, `equity-funding.jpg` | existing | 4:3 | reuse as-is (cropped with `object-fit: cover`) | use the existing alt texts | lazy |
+| HS4-01 | 4 | `hero-styled/04-consultation.webp` | 1600×900 | 16:9 | Overhead three-quarter view of a business owner and consultant reviewing documents and a tablet at a table; hands and papers in focus; authentic Indian context. | "Business owner and consultant reviewing funding documents together" | eager |
+| HS4-02 | 4 | `hero-styled/04-expansion.webp` | 900×900 | 1:1 | Detail of a commercial or industrial expansion site (building frame or plant), no people required. | "Commercial facility under expansion" | lazy |
+| HS5-01 | 5 | `hero-styled/05-advisory-team.webp` | 900×1200 | 3:4 | Indian business advisory team discussing a project in a modern boardroom (mixed ages, candid). | "Business advisory team discussing a funding project in a boardroom" | lazy |
+| HS5-02 | 5 | `hero-styled/05-architecture.webp` | 900×1200 | 3:4 | Mumbai commercial architecture, glass and steel, looking upward; no people, no signage. | `""` (decorative) | lazy |
+Hero 6 uses no new photography (the existing logo image is the hub).
+**Rules:** WebP quality ~72; caps: hero photos ≤ 180 KB, others ≤ 140 KB; consent and licensing recorded for every identifiable person; **no handshake clichés, no fake logos, no distorted hands, no implication that stock subjects are VSC employees**; do not place any essential copy inside an image.
+**Optional generator (`tools/make-hero-placeholders.py`, needs Pillow ≥ 10.1):** read `tools/image-manifest-hero.json` (fields `path`, `w`, `h`, `subject`) and write a dark neutral WebP at each path under `assets/images/` with a faint diagonal pattern and a centred label (`PLACEHOLDER`, the path, `w x h`, the subject). Mark each `<img>` with `data-placeholder="true"` until the real photo replaces it; remove the attribute then.
+
+---
+
+## 9. `hero-styles.css` ORGANISATION
+
+One file, in this order, with a short comment banner per block: `0 Tokens (--hx-)` · `1 Base .hx, containers, typography` · `2 Shared components (hx-btn, hx-tag, hx-trust, hx-media, hx-disclaimer, hx-pause, hx-line)` · `3 Header modes (body[data-hero])` · `4 Hero 1 (.hx-1…)` · `5 Hero 2` · `6 Hero 3` · `7 Hero 4` · `8 Hero 5` · `9 Hero 6` · `10 Reduced motion and print`. Naming: shared classes `.hx-…`; per-hero classes `.hx-N__element`; state classes `.is-active`, `.is-loaded`, `.is-error`, `.is-paused`. Mobile-first with `min-width` media queries at 768, 992 and 1200. **No `!important`** except in the header-mode overrides (where beating the existing specificity is unavoidable, and each use is commented). No selectors that target unscoped existing classes outside the `body[data-hero]` scope, so the file can never affect `index.html`.
+
+---
+
+## 10. QA CHECKLIST
+
+- [ ] `index.html` and all existing HTML/CSS/JS files are **unchanged** (verify with a diff); only the new files in §1 exist.
+- [ ] Each `hero-styled-N.html` differs from `index.html` **only** by: title and robots meta, the `hero-styles.css` link, the `<body>` class and data attribute, the replaced hero `<section>`, and the `hero-styles.js` tag.
+- [ ] Copy matches the supplied content document **word for word** in every hero, including the five categories, trust indicators and the disclaimer; `Bank-Approved` is flagged; unverified figures carry `VERIFY` comments.
+- [ ] Hero 1: duotone via CSS, 18 flutes reveal like blinds, pointer and scroll effects, services row links prefill the form, mobile snap row works.
+- [ ] Hero 2: dome and arch photo, orbit node loops, growth line draws, marquee with velocity coupling, Pause works, mobile order correct.
+- [ ] Hero 3: five tabs, floating tiles select tabs, panel never empty, keyboard tabs pattern, `aria-live` announcements, floats pausable, mobile tiles hidden but tabs usable.
+- [ ] Hero 4: form validates, loading/success/error states, honeypot, consent, labels visible, form reachable first on mobile, no invented stats.
+- [ ] Hero 5: rotator cycles all four phrases with a working Pause, static phrase present for AT/no-JS/reduced motion, cards staggered, mobile snap row.
+- [ ] Hero 6: node selection updates the detail card and announces, pulses and rotation pausable, labels stay upright, simplified mobile layout, logo untouched.
+- [ ] Backgrounds are designed (duotone, gradient, blueprint grid, mesh, light beams, network field); none is flat white.
+- [ ] Header overlay modes: transparent with the logo in a white pill at the top; solid white restored when scrolled; mobile menu and bottom bar unaffected; no changes to header HTML.
+- [ ] Contrast: all text ≥ 4.5:1 (including over photos and gradients); red never touches blue; focus rings visible on every surface.
+- [ ] Reduced motion: no transforms, loops or pointer effects; all content visible. No-JS: all content readable, links work.
+- [ ] Existing scripts throw **no errors** on the new pages (warnings only); findings recorded.
+- [ ] Placeholders: every missing image shows a labelled fallback; no broken-image icons; all `<img>` have width/height/alt.
+- [ ] Responsive: 360, 390, 768, 1024, 1280, 1440, 1920 and 1366×650; no horizontal scroll; no hero taller than ≈ 1.6 screens on mobile.
+- [ ] Lighthouse mobile: Performance ≥ 85, Accessibility ≥ 95, CLS < 0.05 on each page.
+
+---
+
+## 11. OPEN ITEMS FOR THE CLIENT
+
+1. Choose the winning hero (or a mix of elements) before any change is made to `index.html`. 2. Confirm or reword **"Bank-Approved"** (Hero 1). 3. Verify **13+ banking partners**, **11 financial specialists** and the other trust phrases. 4. Product naming: "Working Capital Loan" vs "Working Capital" and "Project Loan" across the whole site. 5. Supply licensed or commissioned photography for HS1-01 to HS5-02 (no handshake imagery). 6. Provide the form backend endpoint and decide where **Business Name** (Hero 4) should be stored, since the main enquiry form has no such field. 7. Confirm the existing header navigation labels against the document's "Primary Navigation" list (the document lists Banking Partners and Contact; the current header shows Loans, How it works, About Us and Banks), as header HTML is out of scope here. 8. Approve the optional handwritten font (Caveat) on Hero 3.

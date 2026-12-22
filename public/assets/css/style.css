@@ -14,6 +14,7 @@
 }
 
 html {
+  scroll-behavior: auto;
   scroll-padding-top: calc(var(--header-h) + var(--space-2));
   background-color: var(--color-surface-base);
   color: var(--color-text-primary);
@@ -181,7 +182,7 @@ button {
 }
 
 .panel--dark {
-  background-color: var(--color-ink-900);
+  background-color: var(--color-brand-blue);
   color: var(--color-on-dark);
 }
 
@@ -629,20 +630,72 @@ button {
 }
 
 /* --------------------------------------------------------------------------
-   4. Placeholder Media Architecture (§3.5 & §11)
+   4. Placeholder & Image Frame Media Architecture (§3.5 & §11)
    -------------------------------------------------------------------------- */
+.vsc-media-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.vsc-media-frame__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  z-index: 1;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.vsc-media-frame--cover .vsc-media-frame__img {
+  object-fit: cover;
+  object-position: center;
+}
+
+.vsc-media-frame--portrait .vsc-media-frame__img {
+  object-fit: cover;
+  object-position: center top;
+}
+
+.vsc-media-frame--contain {
+  overflow: visible;
+  filter: var(--shadow-cutout);
+}
+
+.vsc-media-frame--contain .vsc-media-frame__img {
+  object-fit: contain;
+  object-position: bottom center;
+}
+
+.vsc-media-fallback {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+}
+
+.vsc-media-frame.is-loaded .vsc-media-frame__img {
+  opacity: 1;
+  z-index: 2;
+}
+
+.vsc-media-frame.is-loaded .vsc-media-fallback {
+  display: none;
+}
+
+.vsc-media-frame.is-fallback .vsc-media-frame__img {
+  display: none;
+}
+
 .img-placeholder {
   position: relative;
   width: 100%;
   height: 100%;
   background-color: var(--color-placeholder-bg);
-  background-image: repeating-linear-gradient(
-    -45deg,
-    var(--color-placeholder-bg) 0,
-    var(--color-placeholder-bg) 14px,
-    var(--color-placeholder-stripe) 14px,
-    var(--color-placeholder-stripe) 28px
-  );
+  background-image: var(--color-placeholder-surface);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -650,73 +703,35 @@ button {
   gap: var(--space-2);
   padding: var(--space-5);
   text-align: center;
-  color: var(--color-placeholder-ink);
+  color: var(--color-on-dark-muted);
   overflow: hidden;
 }
 
 .img-placeholder__icon {
-  width: 48px;
-  height: 48px;
-  border-radius: var(--radius-sm);
-  background-color: var(--color-surface-base);
-  color: var(--color-brand-blue);
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-icon-on-dark-bg);
+  border: 1px solid var(--color-line-on-dark);
+  color: var(--color-on-dark);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-size: 1.25rem;
-  box-shadow: var(--shadow-card);
 }
 
 .img-placeholder__file {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: var(--fs-small);
-  color: var(--color-text-primary);
-  background-color: var(--color-surface-base);
+  font-size: var(--fs-micro);
+  color: var(--color-on-dark);
+  background-color: var(--color-tag-on-dark-bg);
+  border: 1px solid var(--color-line-on-dark);
   padding: var(--space-1) var(--space-3);
   border-radius: var(--radius-pill);
 }
 
-.img-placeholder__note {
-  font-size: var(--fs-micro);
-  color: var(--color-text-secondary);
-}
-
-/* Cut-out silhouette placeholders (Sections 02, 05) */
-.cutout-placeholder {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-end;
-  filter: var(--shadow-cutout);
-}
-
-.cutout-placeholder__svg {
-  width: 100%;
-  height: 100%;
-  max-height: 100%;
-}
-
-.cutout-placeholder__label {
-  position: absolute;
-  bottom: var(--space-4);
-  left: 50%;
-  transform: translateX(-50%);
-  padding: var(--space-1) var(--space-3);
-  background-color: var(--color-surface-base);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill);
-  font-size: var(--fs-micro);
-  font-weight: 600;
-  color: var(--color-text-primary);
-  white-space: nowrap;
-  z-index: 2;
-}
-
-/* Initials avatar placeholders (Sections 06, 10, 12) */
+/* Initials avatar placeholders (Why Us, Wider Team) */
 .avatar-placeholder {
   position: relative;
   width: 100%;
@@ -779,11 +794,10 @@ button {
   line-height: 1;
   overflow: hidden;
   z-index: var(--z-topbar);
-  transition: height 300ms var(--ease-out), opacity 300ms var(--ease-out);
+  transition: opacity 250ms var(--ease-out);
 }
 
 .topbar.is-collapsed {
-  height: 0;
   opacity: 0;
   pointer-events: none;
 }
@@ -829,11 +843,13 @@ button {
   position: sticky;
   top: 0;
   height: var(--header-h);
+  margin-bottom: 0;
   background-color: var(--color-transparent);
   border-bottom: 1px solid var(--color-transparent);
   z-index: var(--z-header);
   transition: background-color var(--dur-fast) var(--ease-out),
     height var(--dur-fast) var(--ease-out),
+    margin-bottom var(--dur-fast) var(--ease-out),
     border-color var(--dur-fast) var(--ease-out),
     box-shadow var(--dur-fast) var(--ease-out),
     transform 350ms var(--ease-inout);
@@ -841,6 +857,7 @@ button {
 
 .site-header.is-scrolled {
   height: var(--header-h-scrolled);
+  margin-bottom: calc(var(--header-h) - var(--header-h-scrolled));
   background-color: var(--color-surface-base);
   border-bottom-color: var(--color-border);
   box-shadow: var(--shadow-header);
@@ -999,6 +1016,11 @@ button {
   display: none;
 }
 
+html.is-menu-open,
+html.is-menu-open body {
+  overflow: hidden;
+}
+
 .mobile-sheet__nav {
   display: flex;
   flex-direction: column;
@@ -1126,21 +1148,7 @@ button {
   color: var(--color-on-dark);
 }
 
-/* Pause / Play control (§4.5) on solid backing */
-.motion-pause-wrap {
-  position: absolute;
-  right: var(--space-3);
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 4;
-  padding-left: var(--space-3);
-  background-color: var(--color-ink-900);
-}
-
-.ticker--blue .motion-pause-wrap {
-  background-color: var(--color-brand-blue);
-}
-
+/* Hero motion toggle button (§4.5) */
 .motion-pause-btn {
   display: inline-flex;
   align-items: center;
@@ -1160,11 +1168,6 @@ button {
   transition: background-color var(--dur-fast) var(--ease-out),
     border-color var(--dur-fast) var(--ease-out);
   /* loading/error states: n/a */
-}
-
-.ticker--blue .motion-pause-btn {
-  background-color: var(--color-brand-blue-700);
-  border-color: var(--color-on-dark-60);
 }
 
 .motion-pause-btn--light {
@@ -1335,8 +1338,13 @@ button {
 
 .hero-cutout-wrap {
   position: relative;
-  width: 310px;
-  height: 360px;
+  width: 460px;
+  height: 350px;
+  border-radius: var(--radius-xl);
+  border: 4px solid var(--color-surface-base);
+  box-shadow: var(--shadow-float);
+  overflow: hidden;
+  background-color: var(--color-surface-soft);
   z-index: 5;
 }
 
@@ -1454,65 +1462,68 @@ button {
 }
 
 /* --------------------------------------------------------------------------
-   9. Section 03 — Loan Solutions Explorer
+   9. Section 03 — Loan Solutions Stacked Split-Card Deck
    -------------------------------------------------------------------------- */
-.loans-stage {
-  position: relative;
-  background-color: var(--color-surface-soft);
-  border-radius: var(--radius-xl);
-  padding: var(--space-5);
-  min-height: min(600px, calc(100svh - var(--header-h) - var(--topbar-h) - 120px));
-  display: flex;
-  align-items: stretch;
-}
-
-.loans-stage__row {
-  width: 100%;
-}
-
-.loans-photo-box {
+.loans-stack-stage {
   position: relative;
   width: 100%;
-  height: 100%;
-  min-height: 480px;
-  border-radius: var(--radius-lg);
+  padding-top: 52px;
+  padding-bottom: var(--space-4);
   overflow: hidden;
-  background-color: var(--color-border);
 }
 
-.loans-photo-slide {
+.loans-stack {
+  position: relative;
+  width: 100%;
+  height: 450px;
+}
+
+.loan-stack-card {
   position: absolute;
   inset: 0;
-  opacity: 0;
-  z-index: 1;
-  transition: opacity var(--dur-normal) var(--ease-out);
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  background-color: var(--color-surface-base);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transform-origin: center top;
 }
 
-.loans-photo-slide.is-active {
-  opacity: 1;
+.loan-stack-card[data-loan-card="0"] {
+  z-index: 1;
+}
+
+.loan-stack-card[data-loan-card="1"] {
   z-index: 2;
 }
 
-.loans-photo-chip {
-  position: absolute;
-  left: var(--space-5);
-  bottom: var(--space-5);
-  z-index: 5;
-  padding: var(--space-2) var(--space-4);
-  background-color: var(--color-surface-base);
-  color: var(--color-text-primary);
-  border-radius: var(--radius-pill);
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: var(--fs-small);
-  box-shadow: var(--shadow-card);
+.loan-stack-card[data-loan-card="2"] {
+  z-index: 3;
 }
 
-.loans-photo-counter {
+.loan-stack-card[data-loan-card="3"] {
+  z-index: 4;
+}
+
+.loan-stack-card[data-loan-card="4"] {
+  z-index: 5;
+}
+
+.loan-stack-card__media {
+  position: relative;
+  height: 100%;
+  min-height: 360px;
+  background-color: var(--color-surface-soft);
+  overflow: hidden;
+}
+
+.loan-stack-card__index {
   position: absolute;
   top: var(--space-5);
-  right: var(--space-5);
-  z-index: 5;
+  left: var(--space-5);
+  z-index: 4;
   padding: var(--space-2) var(--space-4);
   background-color: var(--color-ink-900);
   color: var(--color-on-dark);
@@ -1522,89 +1533,20 @@ button {
   font-size: var(--fs-small);
 }
 
-.loans-right-col {
+.loan-stack-card__body {
+  padding: clamp(28px, 4vw, 48px);
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
-  height: 100%;
+  justify-content: center;
+  background-color: var(--color-surface-base);
 }
 
-.loans-tablist {
+.loan-stack-card__top {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-
-.loan-tab {
-  display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
-  height: 44px;
-  padding: 0 18px;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--color-border);
-  background-color: var(--color-surface-base);
-  color: var(--color-text-primary);
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: var(--fs-small);
-  white-space: nowrap;
-  transition: background-color var(--dur-fast) var(--ease-out),
-    border-color var(--dur-fast) var(--ease-out),
-    color var(--dur-fast) var(--ease-out);
-  /* disabled/loading/error states: n/a */
-}
-
-@media (hover: hover) {
-  .loan-tab:hover {
-    border-color: var(--color-brand-blue);
-    color: var(--color-brand-blue);
-  }
-}
-
-.loan-tab[aria-selected="true"] {
-  background-color: var(--color-brand-blue);
-  border-color: var(--color-brand-blue);
-  color: var(--color-on-dark);
-}
-
-.loan-detail-card {
-  position: relative;
-  flex: 1;
-  background-color: var(--color-surface-base);
-  border-radius: var(--radius-lg);
-  padding: 36px;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  box-shadow: var(--shadow-card);
-}
-
-.loan-detail-card__progress {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background-color: var(--color-border);
-}
-
-.loan-detail-card__progress-fill {
-  height: 100%;
-  width: 100%;
-  background-color: var(--color-brand-blue);
-  transform-origin: left center;
-  transform: scaleX(0.2);
-}
-
-.loan-panel {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-}
-
-.loan-panel[hidden] {
-  display: none;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
 }
 
 .loan-panel__icon {
@@ -1617,7 +1559,15 @@ button {
   align-items: center;
   justify-content: center;
   font-size: 1.75rem;
-  margin-bottom: var(--space-5);
+}
+
+.loan-stack-card__step {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-small);
+  color: var(--color-text-secondary);
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
 }
 
 .loan-panel__title {
@@ -1647,12 +1597,6 @@ button {
 /* --------------------------------------------------------------------------
    10. Section 04 — Businesses We Help
    -------------------------------------------------------------------------- */
-.businesses-controls {
-  display: flex;
-  justify-content: center;
-  margin-top: calc(var(--space-5) * -1);
-  margin-bottom: var(--space-5);
-}
 
 .biz-stack {
   display: flex;
@@ -1664,7 +1608,7 @@ button {
   display: flex;
   align-items: center;
   gap: var(--space-5);
-  padding: 28px var(--space-5) var(--space-4) 0;
+  padding: 40px var(--space-5) var(--space-4) 0;
   margin: 0;
   list-style: none;
   flex-shrink: 0;
@@ -1817,8 +1761,8 @@ button {
 }
 
 .about-cutout {
-  width: 82%;
-  height: 92%;
+  width: 100%;
+  height: 100%;
 }
 
 .stat-bubble {
@@ -1941,10 +1885,31 @@ button {
 }
 
 .split-panel__half--blue {
+  background: url("../images/about-mumbai.jpg") no-repeat center bottom;
+  position: relative;
   background-color: var(--color-brand-blue);
   color: var(--color-on-dark);
   padding-left: clamp(210px, 19vw, 276px);
 }
+
+
+.split-panel__half--blue::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  inset: 0;
+  background-color: var(--color-brand-blue);
+  opacity: 0.9;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.split-panel__half--blue > * {
+  position: relative;
+  z-index: 1;
+}
+
 
 .why-list {
   display: flex;
@@ -2295,16 +2260,11 @@ button {
 }
 
 /* --------------------------------------------------------------------------
-   15. Section 09 — Banks We Work With (Horizontal Slider)
+   15. Section 09 — Banks We Work With (Continuous Marquee)
    -------------------------------------------------------------------------- */
-.banks-controls {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-}
-
-.banks-stage {
+.banks-marquee {
   position: relative;
+  width: 100%;
 }
 
 .banks-viewport {
@@ -2318,14 +2278,14 @@ button {
   gap: var(--space-5);
   list-style: none;
   margin: 0;
-  padding: var(--space-2) var(--gutter-x);
-  width: max-content;
+  padding: var(--space-2) var(--space-5) var(--space-2) 0;
+  flex-shrink: 0;
 }
 
 .bank-photo-card {
   position: relative;
-  width: 360px;
-  height: 460px;
+  width: 340px;
+  height: auto;
   border-radius: var(--radius-lg);
   overflow: hidden;
   flex-shrink: 0;
@@ -2336,6 +2296,8 @@ button {
   position: absolute;
   inset: 0;
   background: var(--color-scrim-tall);
+  z-index: 3;
+  pointer-events: none;
 }
 
 .bank-photo-card__text {
@@ -2343,10 +2305,10 @@ button {
   left: var(--space-6);
   right: var(--space-6);
   bottom: var(--space-6);
-  z-index: 2;
+  z-index: 4;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 1.75rem;
+  font-size: 1.5rem;
   line-height: 1.2;
   color: var(--color-on-dark);
   margin: 0;
@@ -2355,13 +2317,14 @@ button {
 .bank-card {
   position: relative;
   width: 320px;
-  height: 460px;
+  height: auto;
   border-radius: var(--radius-lg);
-  padding: var(--space-6);
+  padding: var(--space-3);
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: var(--space-4);
   transition: transform var(--dur-med) var(--ease-out),
     box-shadow var(--dur-med) var(--ease-out);
 }
@@ -2386,26 +2349,27 @@ button {
 }
 
 .bank-card__top {
-  display: flex;
+  display: none;
   align-items: center;
   justify-content: space-between;
+  flex-shrink: 0;
 }
 
 .bank-card__index {
   font-family: var(--font-display);
   font-weight: 600;
   font-size: var(--fs-body);
-  opacity: 0.65;
+  opacity: 0.72;
 }
 
 .bank-card__icon {
-  width: 48px;
-  height: 48px;
+  width: 44px;
+  height: 44px;
   border-radius: var(--radius-sm);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.25rem;
+  font-size: 1.125rem;
 }
 
 .bank-card--blue .bank-card__icon {
@@ -2418,59 +2382,30 @@ button {
   color: var(--color-brand-blue);
 }
 
-.bank-card__body {
-  margin-top: auto;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-5);
-}
-
-.bank-card__name {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: var(--fs-bank-name);
-  line-height: var(--lh-heading);
-  margin: 0;
-}
-
-.bank-card--blue .bank-card__name {
-  color: var(--color-on-dark);
-}
-
-.bank-card__divider {
-  height: 1px;
+.bank-card__logo-stage {
+  flex: 1;
+  min-height: 0;
   width: 100%;
-  background-color: var(--color-border);
-}
-
-.bank-card--blue .bank-card__divider {
-  background-color: var(--color-line-on-dark);
-}
-
-.bank-card--blue .link-arrow {
-  color: var(--color-on-dark);
-}
-
-.bank-card__link::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-}
-
-.banks-progress {
-  margin-top: var(--space-6);
-  height: 4px;
-  background-color: var(--color-border);
-  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-base);
+  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   overflow: hidden;
 }
 
-.banks-progress__fill {
-  height: 100%;
+.bank-card--white .bank-card__logo-stage {
+  border: 1px solid var(--color-border);
+}
+
+.bank-card__logo {
   width: 100%;
-  background-color: var(--color-brand-blue);
-  transform-origin: left center;
-  transform: scaleX(0.1);
+  height: 100%;
+  max-height: 136px;
+  object-fit: contain;
+  object-position: center;
+  display: block;
 }
 
 .slider-dots {
@@ -2503,172 +2438,6 @@ button {
 
 .on-dark .slider-dot[aria-current="true"] {
   background-color: var(--color-on-dark);
-}
-
-/* --------------------------------------------------------------------------
-   16. Section 10 — Managing Partners Spotlight (Inset Dark Container)
-   -------------------------------------------------------------------------- */
-.spotlight-panel {
-  min-height: 560px;
-}
-
-.spotlight-grid {
-  display: grid;
-  grid-template-columns: auto 340px 1fr;
-  align-items: center;
-  gap: var(--space-7);
-}
-
-.spotlight-vertical {
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: var(--fs-vertical);
-  line-height: 0.95;
-  color: var(--color-transparent);
-  -webkit-text-stroke: 1.5px var(--color-blue-on-dark);
-  user-select: none;
-  margin: 0;
-}
-
-.spotlight-portrait-wrap {
-  position: relative;
-  width: 340px;
-}
-
-.spotlight-portrait-frame {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  border: 1px solid var(--color-line-on-dark);
-}
-
-.spotlight-portrait-slide {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  z-index: 1;
-}
-
-.spotlight-portrait-slide.is-active {
-  opacity: 1;
-  z-index: 2;
-}
-
-.spotlight-caption-chip {
-  position: absolute;
-  left: var(--space-4);
-  right: var(--space-4);
-  bottom: var(--space-4);
-  z-index: 4;
-  padding: var(--space-3) var(--space-4);
-  background-color: var(--color-surface-base);
-  color: var(--color-text-primary);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-card);
-}
-
-.spotlight-caption-chip__name {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: var(--fs-body);
-  margin: 0;
-}
-
-.spotlight-caption-chip__role {
-  font-size: var(--fs-micro);
-  color: var(--color-text-secondary);
-  margin: 2px 0 0;
-}
-
-.spotlight-arrows {
-  position: absolute;
-  left: -20px;
-  right: -20px;
-  bottom: 28px;
-  display: flex;
-  justify-content: space-between;
-  pointer-events: none;
-  z-index: 5;
-}
-
-.spotlight-arrows .btn-sq {
-  pointer-events: auto;
-  box-shadow: var(--shadow-float);
-}
-
-.spotlight-content {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-5);
-}
-
-.spotlight-subtitle {
-  font-size: var(--fs-lead);
-  color: var(--color-on-dark-muted);
-  margin: calc(var(--space-3) * -1) 0 0;
-}
-
-.spotlight-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  width: 100%;
-}
-
-.spotlight-item[hidden] {
-  display: none;
-}
-
-.spotlight-role-chip {
-  display: inline-flex;
-  align-items: center;
-  padding: 6px 14px;
-  border-radius: var(--radius-pill);
-  background-color: var(--color-chip-on-dark-bg);
-  color: var(--color-blue-on-dark);
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-size: var(--fs-micro);
-  margin-bottom: var(--space-4);
-}
-
-.spotlight-name {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: var(--fs-h3-lg);
-  line-height: 1.1;
-  color: var(--color-on-dark);
-  margin-bottom: var(--space-4);
-}
-
-.spotlight-bio {
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: var(--fs-spotlight-bio);
-  line-height: var(--lh-snug);
-  color: var(--color-on-dark);
-  max-width: 28ch;
-  margin: 0;
-}
-
-.spotlight-footer {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-5);
-  margin-top: var(--space-2);
-}
-
-.spotlight-counter {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: var(--fs-lead);
-  color: var(--color-on-dark-muted);
 }
 
 /* --------------------------------------------------------------------------
@@ -2796,7 +2565,6 @@ button {
   display: flex;
   align-items: stretch;
   gap: var(--space-5);
-  transition: transform var(--dur-normal) var(--ease-out);
 }
 
 .team-slide {
@@ -2828,6 +2596,7 @@ button {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
+  z-index: 99;
 }
 
 .team-slide__role {
@@ -2854,6 +2623,11 @@ button {
   line-height: 1.5;
   color: var(--color-text-secondary);
   margin: 0;
+  display: none;
+}
+
+.team-slide .link-arrow{
+  display:none
 }
 
 /* --------------------------------------------------------------------------

@@ -1,8 +1,7 @@
 /* ==========================================================================
    Venture Studio Capital Partners — Interactive UI Controllers
-   Magnetic buttons, Loans tabs, Banks slider controls, Partner spotlight
-   controls, FAQ accordion, Wider Team drag/keyboard slider, and Enquiry
-   prefill triggers.
+   Magnetic buttons, FAQ accordion, Wider Team drag/keyboard slider, and
+   Enquiry prefill triggers.
    ========================================================================== */
 (function () {
   'use strict';
@@ -44,193 +43,7 @@
     });
   }
 
-  function initLoansTabs() {
-    var tabs = Array.prototype.slice.call(document.querySelectorAll('.loan-tab'));
-    if (!tabs.length || !window.VscState) return;
 
-    function selectLoan(idx, moveFocus) {
-      var safeIdx = window.VscLogic ? window.VscLogic.clampIndex(idx, tabs.length) : idx;
-      window.VscState.setLoanState(safeIdx, true);
-
-      var pin = window.VscApp && window.VscApp.pins ? window.VscApp.pins.loans : null;
-      if (pin && window.VscLogic) {
-        var target = window.VscLogic.computePinScrollTarget(pin.start, pin.end, safeIdx, tabs.length);
-        window.VscApp.scrollToTarget(target, { duration: 0.85 });
-      }
-      if (moveFocus) {
-        tabs[safeIdx].focus();
-      }
-    }
-
-    tabs.forEach(function (tab, idx) {
-      tab.addEventListener('click', function () {
-        selectLoan(idx, false);
-      });
-      tab.addEventListener('keydown', function (e) {
-        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
-          e.preventDefault();
-          selectLoan((idx + 1) % tabs.length, true);
-        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
-          e.preventDefault();
-          selectLoan((idx - 1 + tabs.length) % tabs.length, true);
-        } else if (e.key === 'Home') {
-          e.preventDefault();
-          selectLoan(0, true);
-        } else if (e.key === 'End') {
-          e.preventDefault();
-          selectLoan(tabs.length - 1, true);
-        }
-      });
-    });
-  }
-
-  function initBanksControls() {
-    var viewport = document.getElementById('banks-viewport');
-    var track = document.getElementById('banks-track');
-    var prevBtn = document.getElementById('banks-prev');
-    var nextBtn = document.getElementById('banks-next');
-    var dotsWrap = document.getElementById('banks-dots');
-    if (!viewport || !track) return;
-
-    var cards = Array.prototype.slice.call(track.querySelectorAll('[data-bank-item]'));
-    var currentIdx = 0;
-
-    // Build mobile dot indicators
-    if (dotsWrap) {
-      cards.forEach(function (_, idx) {
-        var dot = document.createElement('button');
-        dot.type = 'button';
-        dot.className = 'slider-dot';
-        dot.setAttribute('aria-label', 'Go to bank slide ' + (idx + 1));
-        dot.setAttribute('aria-current', String(idx === 0));
-        dot.addEventListener('click', function () {
-          goToCard(idx);
-        });
-        dotsWrap.appendChild(dot);
-      });
-    }
-
-    function updateButtonsAndDots(idx) {
-      currentIdx = idx;
-      if (prevBtn) prevBtn.setAttribute('aria-disabled', String(idx <= 0));
-      if (nextBtn) nextBtn.setAttribute('aria-disabled', String(idx >= cards.length - 1));
-      if (dotsWrap) {
-        var dots = dotsWrap.querySelectorAll('.slider-dot');
-        dots.forEach(function (d, i) {
-          d.setAttribute('aria-current', String(i === idx));
-        });
-      }
-    }
-
-    function goToCard(idx) {
-      var safeIdx = window.VscLogic ? window.VscLogic.clampIndex(idx, cards.length) : idx;
-      var pin = window.VscApp && window.VscApp.pins ? window.VscApp.pins.banks : null;
-
-      if (pin && window.VscLogic) {
-        var target = window.VscLogic.computePinScrollTarget(pin.start, pin.end, safeIdx, cards.length);
-        window.VscApp.scrollToTarget(target, { duration: 0.8 });
-      } else {
-        var targetCard = cards[safeIdx];
-        if (targetCard) {
-          viewport.scrollTo({
-            left: targetCard.offsetLeft - 20,
-            behavior: window.VscApp && window.VscApp.reducedMotion ? 'auto' : 'smooth'
-          });
-        }
-      }
-      updateButtonsAndDots(safeIdx);
-    }
-
-    if (prevBtn) {
-      prevBtn.addEventListener('click', function () {
-        if (prevBtn.getAttribute('aria-disabled') === 'true') return;
-        var pin = window.VscApp && window.VscApp.pins ? window.VscApp.pins.banks : null;
-        if (pin) {
-          var approx = Math.round(pin.progress * (cards.length - 1));
-          goToCard(approx - 1);
-        } else {
-          goToCard(currentIdx - 1);
-        }
-      });
-    }
-
-    if (nextBtn) {
-      nextBtn.addEventListener('click', function () {
-        if (nextBtn.getAttribute('aria-disabled') === 'true') return;
-        var pin = window.VscApp && window.VscApp.pins ? window.VscApp.pins.banks : null;
-        if (pin) {
-          var approx = Math.round(pin.progress * (cards.length - 1));
-          goToCard(approx + 1);
-        } else {
-          goToCard(currentIdx + 1);
-        }
-      });
-    }
-
-    viewport.addEventListener('scroll', function () {
-      if (window.VscApp && window.VscApp.pins && window.VscApp.pins.banks) return;
-      var cardW = cards[0] ? cards[0].getBoundingClientRect().width + 24 : 320;
-      var idx = Math.round(viewport.scrollLeft / cardW);
-      updateButtonsAndDots(window.VscLogic ? window.VscLogic.clampIndex(idx, cards.length) : idx);
-    }, { passive: true });
-  }
-
-  function initSpotlightControls() {
-    var stage = document.getElementById('spotlight-stage');
-    var prevBtn = document.getElementById('spotlight-prev');
-    var nextBtn = document.getElementById('spotlight-next');
-    var dotsWrap = document.getElementById('spotlight-dots');
-    if (!stage || !window.VscState) return;
-
-    var count = 3;
-
-    if (dotsWrap) {
-      for (var i = 0; i < count; i++) {
-        (function (idx) {
-          var dot = document.createElement('button');
-          dot.type = 'button';
-          dot.className = 'slider-dot';
-          dot.setAttribute('aria-label', 'Show Managing Partner ' + (idx + 1));
-          dot.setAttribute('aria-current', String(idx === 0));
-          dot.addEventListener('click', function () {
-            moveTo(idx);
-          });
-          dotsWrap.appendChild(dot);
-        })(i);
-      }
-    }
-
-    function moveTo(idx) {
-      var wrapped = ((idx % count) + count) % count;
-      window.VscState.setSpotlightState(wrapped, true);
-      var pin = window.VscApp && window.VscApp.pins ? window.VscApp.pins.spotlight : null;
-      if (pin && window.VscLogic) {
-        var target = window.VscLogic.computePinScrollTarget(pin.start, pin.end, wrapped, count);
-        window.VscApp.scrollToTarget(target, { duration: 0.75 });
-      }
-    }
-
-    if (prevBtn) {
-      prevBtn.addEventListener('click', function () {
-        moveTo(window.VscState.getSpotlightIndex() - 1);
-      });
-    }
-    if (nextBtn) {
-      nextBtn.addEventListener('click', function () {
-        moveTo(window.VscState.getSpotlightIndex() + 1);
-      });
-    }
-
-    stage.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowLeft') {
-        e.preventDefault();
-        moveTo(window.VscState.getSpotlightIndex() - 1);
-      } else if (e.key === 'ArrowRight') {
-        e.preventDefault();
-        moveTo(window.VscState.getSpotlightIndex() + 1);
-      }
-    });
-  }
 
   function initFaqAccordion() {
     var triggers = Array.prototype.slice.call(document.querySelectorAll('.faq-trigger'));
@@ -326,7 +139,47 @@
 
     var slides = Array.prototype.slice.call(track.querySelectorAll('[data-team-slide]'));
     var count = slides.length;
+    if (!count) return;
+
     var active = 0;
+    var reduced = window.VscApp && window.VscApp.reducedMotion;
+    var teamSection = document.getElementById('wider-team');
+    var controlsRow = document.querySelector('.team-controls-row');
+    var autoplayTimer = null;
+    var autoplayDelay = 4200;
+    var isHovered = false;
+    var isFocused = false;
+    var isDragging = false;
+    var inViewport = true;
+
+    function stopAutoplay() {
+      if (autoplayTimer) {
+        clearInterval(autoplayTimer);
+        autoplayTimer = null;
+      }
+    }
+
+    function canAutoplay() {
+      return !reduced && count > 1 && !document.hidden && inViewport && !isHovered && !isFocused && !isDragging;
+    }
+
+    function startAutoplay() {
+      stopAutoplay();
+      if (!canAutoplay()) return;
+      autoplayTimer = setInterval(function () {
+        if (!canAutoplay()) return;
+        var nextIdx = (active + 1) % count;
+        goToSlide(nextIdx, true, { fromAutoplay: true });
+      }, autoplayDelay);
+    }
+
+    function syncAutoplay() {
+      if (canAutoplay()) {
+        if (!autoplayTimer) startAutoplay();
+      } else {
+        stopAutoplay();
+      }
+    }
 
     if (dotsWrap) {
       slides.forEach(function (_, idx) {
@@ -337,6 +190,7 @@
         dot.setAttribute('aria-current', String(idx === 0));
         dot.addEventListener('click', function () {
           goToSlide(idx, true);
+          startAutoplay();
         });
         dotsWrap.appendChild(dot);
       });
@@ -381,46 +235,51 @@
       }
     }
 
-    function goToSlide(idx, animate) {
+    function goToSlide(idx, animate, opts) {
+      var options = opts || {};
       var safeIdx = window.VscLogic ? window.VscLogic.clampIndex(idx, count) : idx;
       active = safeIdx;
       var isDesktop = window.innerWidth >= 992;
 
       if (isDesktop) {
         var xOffset = -safeIdx * getStepPx();
-        if (animate && window.gsap && !(window.VscApp && window.VscApp.reducedMotion)) {
-          window.gsap.to(track, { x: xOffset, duration: 0.6, ease: 'power3.out' });
+        if (animate && window.gsap && !reduced) {
+          window.gsap.to(track, { x: xOffset, duration: 0.65, ease: 'power3.out', overwrite: 'auto' });
           var overlay = slides[safeIdx].querySelector('.team-slide__overlay');
           var media = slides[safeIdx].querySelector('.team-slide__media');
           if (overlay) {
-            window.gsap.fromTo(overlay, { x: 32, autoAlpha: 0.7 }, { x: 0, autoAlpha: 1, duration: 0.45, ease: 'power3.out' });
+            window.gsap.fromTo(overlay, { x: 28, autoAlpha: 0.72 }, { x: 0, autoAlpha: 1, duration: 0.45, ease: 'power3.out', overwrite: 'auto' });
           }
           if (media) {
-            window.gsap.fromTo(media, { scale: 1.04 }, { scale: 1, duration: 0.55, ease: 'power3.out' });
+            window.gsap.fromTo(media, { scale: 1.03 }, { scale: 1, duration: 0.55, ease: 'power3.out', overwrite: 'auto' });
           }
+        } else if (window.gsap) {
+          window.gsap.set(track, { x: xOffset });
         } else {
           track.style.transform = 'translateX(' + xOffset + 'px)';
         }
       } else {
         viewport.scrollTo({
           left: slides[safeIdx].offsetLeft,
-          behavior: window.VscApp && window.VscApp.reducedMotion ? 'auto' : 'smooth'
+          behavior: reduced ? 'auto' : 'smooth'
         });
       }
 
-      syncAriaAndUI(true);
+      syncAriaAndUI(!options.fromAutoplay);
     }
 
     if (prevBtn) {
       prevBtn.addEventListener('click', function () {
         if (prevBtn.getAttribute('aria-disabled') === 'true') return;
         goToSlide(active - 1, true);
+        startAutoplay();
       });
     }
     if (nextBtn) {
       nextBtn.addEventListener('click', function () {
         if (nextBtn.getAttribute('aria-disabled') === 'true') return;
         goToSlide(active + 1, true);
+        startAutoplay();
       });
     }
 
@@ -434,6 +293,50 @@
       }
     });
 
+    // Pause autoplay on hover/focus across viewport, dots, and controls
+    var hoverTargets = [viewport, controlsRow, dotsWrap];
+    hoverTargets.forEach(function (el) {
+      if (!el) return;
+      el.addEventListener('mouseenter', function () {
+        isHovered = true;
+        syncAutoplay();
+      });
+      el.addEventListener('mouseleave', function () {
+        isHovered = false;
+        syncAutoplay();
+      });
+      el.addEventListener('focusin', function () {
+        isFocused = true;
+        syncAutoplay();
+      });
+      el.addEventListener('focusout', function (e) {
+        var nextTarget = e.relatedTarget;
+        var stillInside =
+          (viewport && viewport.contains(nextTarget)) ||
+          (controlsRow && controlsRow.contains(nextTarget)) ||
+          (dotsWrap && dotsWrap.contains(nextTarget));
+        if (!stillInside) {
+          isFocused = false;
+          syncAutoplay();
+        }
+      });
+    });
+
+    // Pause autoplay when section is offscreen or tab is hidden
+    if (typeof IntersectionObserver !== 'undefined') {
+      var viewObs = new IntersectionObserver(
+        function (entries) {
+          if (!entries.length) return;
+          inViewport = entries[0].isIntersecting;
+          syncAutoplay();
+        },
+        { rootMargin: '120px 0px', threshold: 0.05 }
+      );
+      viewObs.observe(teamSection || viewport);
+    }
+
+    document.addEventListener('visibilitychange', syncAutoplay);
+
     // Hand-written pointer drag (fine pointer only)
     var fine = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
     if (fine) {
@@ -446,6 +349,8 @@
       viewport.addEventListener('pointerdown', function (e) {
         if (window.innerWidth < 992 || e.button !== 0 || e.target.closest('a, button')) return;
         dragging = true;
+        isDragging = true;
+        syncAutoplay();
         moved = false;
         startX = e.clientX;
         startTime = Date.now();
@@ -469,6 +374,7 @@
       function finishDrag(e) {
         if (!dragging) return;
         dragging = false;
+        isDragging = false;
         viewport.classList.remove('is-dragging');
         var dx = e.clientX - startX;
         var dt = Math.max(1, Date.now() - startTime);
@@ -479,6 +385,7 @@
           next = dx < 0 ? active + 1 : active - 1;
         }
         goToSlide(next, true);
+        startAutoplay();
       }
 
       viewport.addEventListener('pointerup', finishDrag);
@@ -499,13 +406,14 @@
 
     window.addEventListener('resize', function () {
       if (window.innerWidth >= 992) {
-        goToSlide(active, false);
+        goToSlide(active, false, { fromAutoplay: true });
       } else {
         track.style.transform = '';
       }
     });
 
     syncAriaAndUI(false);
+    startAutoplay();
   }
 
   function initPrefillTriggers() {
@@ -556,9 +464,6 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     initMagneticButtons();
-    initLoansTabs();
-    initBanksControls();
-    initSpotlightControls();
     initFaqAccordion();
     initTeamSlider();
     initPrefillTriggers();

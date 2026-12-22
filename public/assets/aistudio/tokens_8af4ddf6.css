@@ -1,0 +1,176 @@
+/* ==========================================================================
+   Venture Studio Capital Partners — Design Tokens
+   All colours, spacing, typography, radii, shadows, and durations live here.
+   No raw hex or rgba values are permitted outside this file.
+   ========================================================================== */
+
+:root {
+  /* Brand (supplied) */
+  --color-brand-blue: #1925aa;
+  --color-brand-red: #EE2329;
+  --color-surface-base: #FFFFFF;
+  --color-text-primary: #171C24;
+  --color-text-secondary: #687386;
+  --color-surface-soft: #F5F7FA;
+  --color-border: #E5E9EF;
+
+  /* Derived (flagged for client approval) */
+  --color-brand-blue-700: #013A75;
+  --color-blue-tint: rgba(2, 79, 159, 0.08);
+  --color-blue-tint-light: #E3ECF7;          /* hero gradient end */
+  --color-blue-on-dark: #6FA8E8;             /* accessible blue text/lines on charcoal (~6.9:1) */
+  --color-brand-red-600: #D91E24;            /* pill CTA fill with white text (5.0:1) */
+  --color-brand-red-700: #B5171C;
+  --color-ink-900: #171C24;                  /* dark containers, tickers = supplied charcoal */
+  --color-ink-800: #232B38;                  /* raised surface on dark */
+  --color-on-dark: #FFFFFF;
+  --color-on-dark-muted: rgba(255, 255, 255, 0.74);
+  --color-on-dark-90: rgba(255, 255, 255, 0.9);
+  --color-on-dark-60: rgba(255, 255, 255, 0.6);
+  --color-line-on-dark: rgba(255, 255, 255, 0.18);
+  --color-outline-numeral: rgba(255, 255, 255, 0.38);
+  --color-outline-numeral-hover: rgba(255, 255, 255, 0.75);
+  --color-overlay-photo: rgba(23, 28, 36, 0.5);
+  --color-focus: #024F9F;
+  --color-focus-on-dark: #FFFFFF;
+  --color-error: #B42318;
+  --color-success: #067647;
+  --color-transparent: transparent;
+
+  /* Derived component surfaces, rings & scrims */
+  --color-tag-on-dark-bg: rgba(255, 255, 255, 0.08);
+  --color-tag-on-blue-bg: rgba(255, 255, 255, 0.14);
+  --color-icon-on-dark-bg: rgba(255, 255, 255, 0.1);
+  --color-chip-on-dark-bg: rgba(111, 168, 232, 0.16);
+  --color-star-watermark: rgba(255, 255, 255, 0.12);
+  --color-focus-ring-blue: rgba(2, 79, 159, 0.25);
+  --color-focus-ring-error: rgba(180, 35, 24, 0.2);
+  --color-error-bg: rgba(180, 35, 24, 0.08);
+  --color-success-bg: rgba(6, 118, 71, 0.1);
+  --color-scrim-photo: linear-gradient(180deg, rgba(23, 28, 36, 0.05) 35%, rgba(23, 28, 36, 0.76) 100%);
+  --color-scrim-tall: linear-gradient(180deg, rgba(23, 28, 36, 0.1) 25%, rgba(23, 28, 36, 0.82) 100%);
+  --color-placeholder-bg: #171C24;
+  --color-placeholder-stripe: #232B38;
+  --color-placeholder-ink: #E5E9EF;
+  --color-placeholder-surface: linear-gradient(145deg, #171C24 0%, #232B38 58%, #013A75 100%);
+  --color-placeholder-surface-soft: linear-gradient(145deg, #F5F7FA 0%, #E3ECF7 100%);
+  --color-silhouette-bg: #DCE5F2;
+  --color-silhouette-figure: #7E92AE;
+  --color-silhouette-figure-dark: #5B6F8C;
+  --color-avatar-bg: #E3ECF7;
+  --color-avatar-on-dark-bg: #232B38;
+
+  /* Single approved gradient (Hero only) */
+  --hero-gradient: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 42%, var(--color-blue-tint-light) 100%);
+
+  /* Typography */
+  --font-display: "Urbanist", system-ui, -apple-system, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fs-hero: clamp(2.875rem, 6vw, 5.5rem);        /* 46 -> 88px */
+  --fs-h2: clamp(2.125rem, 4.2vw, 3.75rem);       /* 34 -> 60px */
+  --fs-h3: clamp(1.5rem, 2.2vw, 2rem);
+  --fs-h3-lg: clamp(1.95rem, 2.8vw, 2.6rem);
+  --fs-card-title: 1.5rem;
+  --fs-statement: clamp(1.5rem, 2.6vw, 2.25rem);
+  --fs-vertical: clamp(3rem, 6vw, 5.5rem);
+  --fs-lead: clamp(1.0625rem, 1.3vw, 1.25rem);
+  --fs-body: 1rem;
+  --fs-body-lg: 1.0625rem;
+  --fs-small: 0.875rem;
+  --fs-micro: 0.8125rem;
+  --fs-tag: 0.8125rem;
+  --fs-ticker: clamp(1.125rem, 1.6vw, 1.5rem);
+  --fs-numeral: clamp(4rem, 9vw, 8rem);           /* outlined statistics */
+  --fs-stat-badge: 2.75rem;
+  --fs-stat-bubble: 2.5rem;
+  --fs-bank-name: 2rem;
+  --fs-spotlight-bio: clamp(1.375rem, 2vw, 1.75rem);
+  --fs-call-number: clamp(1.5rem, 2.2vw, 1.875rem);
+  --fs-mobile-nav: 1.875rem;
+  --lh-tight: 1.04;
+  --lh-heading: 1.1;
+  --lh-snug: 1.25;
+  --lh-body: 1.65;
+  --ls-hero: -0.035em;
+  --ls-h2: -0.03em;
+  --ls-tight: -0.02em;
+  --ls-caps: 0.08em;
+
+  /* Spacing (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+  --space-panel-pad: clamp(28px, 5vw, 72px);
+
+  /* Layout */
+  --container-max: 1280px;
+  --gutter-x: 20px;                  /* >=768: 32px, >=1200: 40px */
+  --section-pad-y: 72px;             /* >=768: 96px, >=1200: 120px */
+  --topbar-h: 40px;
+  --header-h: 80px;                  /* scrolled: 68px */
+  --header-h-scrolled: 68px;
+  --mobile-bar-h: 60px;
+  --panel-inset: 12px;               /* >=768: 24px */
+  --ticker-h: 56px;                  /* >=768: 72px */
+  --ticker-blue-h: 56px;             /* >=768: 80px */
+
+  /* Radius */
+  --radius-xs: 6px;
+  --radius-sm: 12px;
+  --radius-btn-sq: 14px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-xl: 32px;
+  --radius-arch: 360px;
+  --radius-pill: 999px;
+
+  /* Shadows & Filters */
+  --shadow-header: 0 8px 24px rgba(23, 28, 36, 0.06);
+  --shadow-card: 0 1px 2px rgba(23, 28, 36, 0.05), 0 8px 24px rgba(23, 28, 36, 0.07);
+  --shadow-float: 0 24px 60px rgba(23, 28, 36, 0.22);
+  --shadow-cutout: drop-shadow(0 20px 30px rgba(23, 28, 36, 0.18));
+
+  /* Motion */
+  --dur-fast: 250ms;
+  --dur-med: 350ms;
+  --dur-normal: 450ms;
+  --dur-reveal: 900ms;
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Z-index layers */
+  --z-base: 1;
+  --z-card: 10;
+  --z-card-hover: 25;
+  --z-overlay: 40;
+  --z-header: 100;
+  --z-topbar: 110;
+  --z-mobile-sheet: 120;
+  --z-mobile-bar: 130;
+  --z-backtop: 140;
+  --z-skip: 200;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter-x: 32px;
+    --section-pad-y: 96px;
+    --panel-inset: 24px;
+    --ticker-h: 72px;
+    --ticker-blue-h: 80px;
+  }
+}
+
+@media (min-width: 1200px) {
+  :root {
+    --gutter-x: 40px;
+    --section-pad-y: 120px;
+  }
+}

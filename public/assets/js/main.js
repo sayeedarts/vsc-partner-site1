@@ -53,7 +53,9 @@
     var lenis = new window.Lenis({
       lerp: 0.1,
       smoothWheel: true,
-      syncTouch: false
+      wheelMultiplier: 1,
+      syncTouch: false,
+      autoResize: true
     });
     app.lenis = lenis;
 
@@ -106,8 +108,8 @@
       });
     }
 
-    function onScroll() {
-      var y = window.scrollY || 0;
+    function onScroll(scrollPos) {
+      var y = typeof scrollPos === 'number' ? scrollPos : (window.scrollY || window.pageYOffset || 0);
 
       if (topbar) {
         if (y > 40) {
@@ -124,16 +126,18 @@
           header.classList.remove('is-scrolled');
         }
 
-        var goingDown = y > lastY + 6;
-        var goingUp = y < lastY - 6;
-
         if (y <= 120 || app.mobileMenuOpen || headerFocused) {
           header.classList.remove('is-hidden');
-        } else if (goingDown) {
+          lastY = y;
+        } else if (y > lastY + 8) {
           header.classList.add('is-hidden');
-        } else if (goingUp) {
+          lastY = y;
+        } else if (y < lastY - 8) {
           header.classList.remove('is-hidden');
+          lastY = y;
         }
+      } else {
+        lastY = y;
       }
 
       if (backToTop) {
@@ -143,11 +147,17 @@
           backToTop.classList.remove('is-visible');
         }
       }
-
-      lastY = y;
     }
 
-    window.addEventListener('scroll', onScroll, { passive: true });
+    if (app.lenis) {
+      app.lenis.on('scroll', function (e) {
+        onScroll(e.scroll);
+      });
+    } else {
+      window.addEventListener('scroll', function () {
+        onScroll();
+      }, { passive: true });
+    }
     onScroll();
 
     if (backToTop) {
@@ -170,9 +180,8 @@
       numbers: 'about',
       'how-it-works': 'how-it-works',
       banks: 'banks',
-      team: 'team',
-      faq: 'team',
-      'wider-team': 'team',
+      faq: '',
+      'wider-team': '',
       enquiry: ''
     };
 
@@ -216,7 +225,7 @@
       var header = document.getElementById('site-header');
       if (header) header.classList.remove('is-hidden');
       if (app.lenis) app.lenis.stop();
-      document.body.style.overflow = 'hidden';
+      document.documentElement.classList.add('is-menu-open');
 
       var links = sheet.querySelectorAll('.mobile-sheet__link');
       if (window.gsap && !app.reducedMotion && links.length) {
@@ -242,7 +251,7 @@
         icon.classList.add('fa-bars');
       }
       if (app.lenis) app.lenis.start();
-      document.body.style.overflow = '';
+      document.documentElement.classList.remove('is-menu-open');
       toggleBtn.focus();
     }
 
@@ -360,7 +369,42 @@
     syncPanels();
   }
 
+  function bindMediaFrames(root) {
+    var scope = root || document;
+    var imgs = scope.querySelectorAll('img[data-fallback-img]');
+    imgs.forEach(function (img) {
+      if (img.getAttribute('data-fallback-bound') === 'true') return;
+      img.setAttribute('data-fallback-bound', 'true');
+      var frame = img.closest('[data-media-frame]');
+      if (!frame) return;
+
+      function markLoaded() {
+        frame.classList.add('is-loaded');
+        frame.classList.remove('is-fallback');
+      }
+
+      function markFallback() {
+        frame.classList.add('is-fallback');
+        frame.classList.remove('is-loaded');
+      }
+
+      if (img.complete) {
+        if (img.naturalWidth > 0) {
+          markLoaded();
+        } else {
+          markFallback();
+        }
+      } else {
+        img.addEventListener('load', markLoaded, { once: true });
+        img.addEventListener('error', markFallback, { once: true });
+      }
+    });
+  }
+
+  app.bindMediaFrames = bindMediaFrames;
+
   document.addEventListener('DOMContentLoaded', function () {
+    bindMediaFrames(document);
     initLenis();
     initAnchorLinks();
     initTopBarAndHeader();

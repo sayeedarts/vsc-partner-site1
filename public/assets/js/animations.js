@@ -7,149 +7,8 @@
 (function () {
   'use strict';
 
-  var LOAN_NAMES = [
-    'Collateral-Free Loan',
-    'Working Capital',
-    'Project Loan',
-    'Equity Funding',
-    'Loan Takeover'
-  ];
-
-  var PARTNERS = [
-    { name: 'Ravi Anjankar', role: 'Managing Partner' },
-    { name: 'Prince Tyagi', role: 'Managing Partner' },
-    { name: 'CS Madhu Tyagi', role: 'Managing Partner' }
-  ];
-
-  // Shared UI state setters (used by both pins and click/keyboard handlers)
-  var activeLoanIndex = 0;
-  var activeSpotlightIndex = 0;
   var heroFloatTweens = [];
   var heroFloatPaused = false;
-
-  function setLoanState(index, animate) {
-    var safeIndex = window.VscLogic ? window.VscLogic.clampIndex(index, 5) : index;
-    var tabs = document.querySelectorAll('.loan-tab');
-    var panels = document.querySelectorAll('[data-loan-panel]');
-    var photos = document.querySelectorAll('[data-loan-photo]');
-    var chip = document.getElementById('loans-photo-chip');
-    var counter = document.getElementById('loans-counter');
-    var progressFill = document.getElementById('loans-progress-fill');
-
-    var changed = safeIndex !== activeLoanIndex;
-    activeLoanIndex = safeIndex;
-
-    tabs.forEach(function (tab, i) {
-      var selected = i === safeIndex;
-      tab.setAttribute('aria-selected', String(selected));
-      tab.setAttribute('tabindex', selected ? '0' : '-1');
-    });
-
-    panels.forEach(function (panel, i) {
-      panel.hidden = i !== safeIndex;
-    });
-
-    photos.forEach(function (photo, i) {
-      var isAct = i === safeIndex;
-      photo.classList.toggle('is-active', isAct);
-      if (isAct && animate && changed && window.gsap && !window.VscApp.reducedMotion) {
-        window.gsap.fromTo(
-          photo,
-          { clipPath: 'inset(0 0 0 100%)', scale: 1.08 },
-          { clipPath: 'inset(0 0 0 0%)', scale: 1, duration: 0.7, ease: 'power4.inOut', clearProps: 'clipPath,transform' }
-        );
-      }
-    });
-
-    if (chip) chip.textContent = LOAN_NAMES[safeIndex] || '';
-    if (counter && window.VscLogic) {
-      counter.textContent = window.VscLogic.formatCounter(safeIndex, 5);
-    }
-    if (progressFill && !window.VscApp.pins.loans) {
-      progressFill.style.transform = 'scaleX(' + (safeIndex + 1) / 5 + ')';
-    }
-
-    if (animate && changed && window.gsap && !window.VscApp.reducedMotion) {
-      var activePanel = panels[safeIndex];
-      if (activePanel) {
-        var icon = activePanel.querySelector('.loan-panel__icon');
-        var texts = activePanel.querySelectorAll('.loan-panel__title, .loan-panel__desc');
-        if (icon) {
-          window.gsap.fromTo(icon, { rotate: -12, scale: 0.9 }, { rotate: 0, scale: 1, duration: 0.45, ease: 'back.out(1.7)' });
-        }
-        if (texts.length) {
-          window.gsap.fromTo(texts, { y: 16, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.45, stagger: 0.06, ease: 'power3.out' });
-        }
-      }
-    }
-  }
-
-  function setSpotlightState(index, animate) {
-    var safeIndex = window.VscLogic ? window.VscLogic.clampIndex(index, 3) : index;
-    var items = document.querySelectorAll('[data-spotlight-item]');
-    var portraits = document.querySelectorAll('[data-spotlight-portrait]');
-    var chipName = document.getElementById('spotlight-chip-name');
-    var chipRole = document.getElementById('spotlight-chip-role');
-    var counter = document.getElementById('spotlight-counter');
-    var live = document.getElementById('spotlight-live');
-    var vertical = document.getElementById('spotlight-vertical-text');
-    var dots = document.querySelectorAll('#spotlight-dots .slider-dot');
-
-    var changed = safeIndex !== activeSpotlightIndex;
-    activeSpotlightIndex = safeIndex;
-
-    items.forEach(function (item, i) {
-      var isAct = i === safeIndex;
-      item.hidden = !isAct;
-      item.setAttribute('aria-hidden', String(!isAct));
-    });
-
-    portraits.forEach(function (slide, i) {
-      var isAct = i === safeIndex;
-      slide.classList.toggle('is-active', isAct);
-      if (isAct && animate && changed && window.gsap && !window.VscApp.reducedMotion) {
-        window.gsap.fromTo(
-          slide,
-          { clipPath: 'inset(0 0 0 100%)', scale: 1.08 },
-          { clipPath: 'inset(0 0 0 0%)', scale: 1, duration: 0.7, ease: 'power4.inOut', clearProps: 'clipPath,transform' }
-        );
-      }
-    });
-
-    var partner = PARTNERS[safeIndex];
-    if (partner) {
-      if (chipName) chipName.textContent = partner.name;
-      if (chipRole) chipRole.textContent = partner.role;
-      if (live) {
-        live.textContent = 'Person ' + (safeIndex + 1) + ' of 3: ' + partner.name + ', ' + partner.role;
-      }
-    }
-    if (counter && window.VscLogic) {
-      counter.textContent = window.VscLogic.formatCounter(safeIndex, 3);
-    }
-
-    dots.forEach(function (dot, i) {
-      dot.setAttribute('aria-current', String(i === safeIndex));
-    });
-
-    if (animate && changed && window.gsap && !window.VscApp.reducedMotion) {
-      var activeItem = items[safeIndex];
-      if (activeItem) {
-        var textEls = activeItem.querySelectorAll('.spotlight-role-chip, .spotlight-name, .spotlight-bio');
-        window.gsap.fromTo(textEls, { y: 18, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.45, stagger: 0.06, ease: 'power3.out' });
-      }
-      if (vertical) {
-        window.gsap.fromTo(vertical, { yPercent: -6 }, { yPercent: 0, duration: 0.6, ease: 'power2.out' });
-      }
-    }
-  }
-
-  window.VscState = {
-    getLoanIndex: function () { return activeLoanIndex; },
-    setLoanState: setLoanState,
-    getSpotlightIndex: function () { return activeSpotlightIndex; },
-    setSpotlightState: setSpotlightState
-  };
 
   function initHero(fine, lowEnd) {
     var gsap = window.gsap;
@@ -295,50 +154,82 @@
     }
   }
 
-  function initLoansPin() {
+  function initLoansStack() {
+    var gsap = window.gsap;
     var stage = document.getElementById('loans-stage');
-    var progressFill = document.getElementById('loans-progress-fill');
-    if (!stage) return;
+    var cards = Array.prototype.slice.call(document.querySelectorAll('[data-loan-card]'));
+    if (!stage || cards.length < 2) return;
 
-    var st = window.ScrollTrigger.create({
-      trigger: stage,
-      start: function () { return 'top top+=' + (window.VscApp.getHeaderHeight() + 16); },
-      end: '+=360%',
-      pin: true,
-      pinSpacing: true,
-      anticipatePin: 1,
-      invalidateOnRefresh: true,
-      scrub: 0.4,
-      snap: {
-        snapTo: 1 / 4,
-        duration: { min: 0.2, max: 0.5 },
-        ease: 'power1.inOut',
-        delay: 0.05
-      },
-      onUpdate: function (self) {
-        if (progressFill) {
-          progressFill.style.transform = 'scaleX(' + Math.max(0.08, self.progress) + ')';
-        }
-        var idx = Math.round(self.progress * 4);
-        if (idx !== activeLoanIndex) {
-          setLoanState(idx, true);
-        }
+    gsap.set(cards[0], { yPercent: 0, y: 0, scale: 1, autoAlpha: 1 });
+    for (var k = 1; k < cards.length; k++) {
+      gsap.set(cards[k], { yPercent: 112, y: 0, scale: 1, autoAlpha: 0 });
+    }
+
+    var tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: stage,
+        start: function () { return 'top top+=' + (window.VscApp.getHeaderHeight() + 12); },
+        end: function () { return '+=' + ((cards.length - 1) * 65) + '%'; },
+        pin: true,
+        pinSpacing: true,
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
+        scrub: 0.55
       }
     });
 
-    window.VscApp.pins.loans = st;
+    for (var i = 1; i < cards.length; i++) {
+      var stepTime = (i - 1) * 1.25;
+      tl.to(cards[i], {
+        autoAlpha: 1,
+        duration: 0.08,
+        ease: 'none'
+      }, stepTime);
+
+      tl.to(cards[i], {
+        yPercent: 0,
+        duration: 1,
+        ease: 'power2.out'
+      }, stepTime);
+
+      for (var j = 0; j < i; j++) {
+        var deck = window.VscLogic
+          ? window.VscLogic.computeLoanDeckState(j, i)
+          : { y: -12 * (i - j), scale: Math.max(0.84, 1 - 0.035 * (i - j)), opacity: Math.max(0.35, 1 - 0.16 * (i - j)) };
+        tl.to(cards[j], {
+          y: deck.y,
+          scale: deck.scale,
+          opacity: deck.opacity,
+          duration: 1,
+          ease: 'power2.out'
+        }, stepTime);
+      }
+    }
+
+    window.VscApp.pins.loans = tl.scrollTrigger;
+
+    // Keyboard focus scrolls pinned stack to the focused card cleanly
+    cards.forEach(function (card, idx) {
+      card.addEventListener('focusin', function () {
+        var st = window.VscApp.pins.loans;
+        if (!st || !window.VscLogic) return;
+        var target = window.VscLogic.computePinScrollTarget(st.start, st.end, idx, cards.length);
+        window.VscApp.scrollToTarget(target, { immediate: true });
+      });
+    });
   }
 
   function initBusinesses() {
     var rows = document.querySelectorAll('#businesses [data-marquee-row]');
     if (!rows.length) return;
     window.gsap.from(rows, {
-      y: 48,
-      autoAlpha: 0,
-      duration: 0.85,
-      stagger: 0.14,
+      y: 36,
+      opacity: 0,
+      duration: 0.8,
+      stagger: 0.12,
       ease: 'power3.out',
-      scrollTrigger: { trigger: '#businesses', start: 'top 80%', once: true }
+      clearProps: 'transform,opacity,visibility',
+      scrollTrigger: { trigger: '#businesses', start: 'top 86%', once: true }
     });
   }
 
@@ -448,6 +339,7 @@
       });
 
       if (fine && !lowEnd) {
+        gsap.set([card1, card2], { transformPerspective: 800 });
         [card1, card2].forEach(function (card) {
           var rx = gsap.quickTo(card, 'rotateY', { duration: 0.4, ease: 'power2.out' });
           var ry = gsap.quickTo(card, 'rotateX', { duration: 0.4, ease: 'power2.out' });
@@ -602,102 +494,7 @@
     });
   }
 
-  function initBanksPin() {
-    var gsap = window.gsap;
-    var stage = document.getElementById('banks-stage');
-    var viewport = document.getElementById('banks-viewport');
-    var track = document.getElementById('banks-track');
-    var progressFill = document.getElementById('banks-progress-fill');
-    var prevBtn = document.getElementById('banks-prev');
-    var nextBtn = document.getElementById('banks-next');
-    if (!stage || !viewport || !track) return;
 
-    function getTravel() {
-      return Math.max(0, track.scrollWidth - viewport.clientWidth);
-    }
-
-    var horizontalTween = gsap.to(track, {
-      x: function () { return -getTravel(); },
-      ease: 'none',
-      scrollTrigger: {
-        trigger: stage,
-        start: function () { return 'top top+=' + (window.VscApp.getHeaderHeight() + 16); },
-        end: function () { return '+=' + (getTravel() + 120); },
-        pin: true,
-        pinSpacing: true,
-        anticipatePin: 1,
-        invalidateOnRefresh: true,
-        scrub: 0.5,
-        onUpdate: function (self) {
-          if (progressFill) {
-            progressFill.style.transform = 'scaleX(' + Math.max(0.06, self.progress) + ')';
-          }
-          if (prevBtn) prevBtn.setAttribute('aria-disabled', String(self.progress <= 0.01));
-          if (nextBtn) nextBtn.setAttribute('aria-disabled', String(self.progress >= 0.99));
-        }
-      }
-    });
-
-    window.VscApp.pins.banks = horizontalTween.scrollTrigger;
-
-    // ContainerAnimation subtle scale per card
-    var items = track.querySelectorAll('[data-bank-item]');
-    items.forEach(function (item, idx) {
-      gsap.fromTo(
-        item,
-        { scale: 0.94, autoAlpha: 0.72 },
-        {
-          scale: 1,
-          autoAlpha: 1,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: item,
-            containerAnimation: horizontalTween,
-            start: 'left 92%',
-            end: 'left 62%',
-            scrub: true
-          }
-        }
-      );
-
-      item.addEventListener('focusin', function () {
-        var st = window.VscApp.pins.banks;
-        if (!st || !window.VscLogic) return;
-        var target = window.VscLogic.computePinScrollTarget(st.start, st.end, idx, items.length);
-        window.VscApp.scrollToTarget(target, { immediate: true });
-      });
-    });
-  }
-
-  function initSpotlightPin() {
-    var stage = document.getElementById('spotlight-stage');
-    if (!stage) return;
-
-    var st = window.ScrollTrigger.create({
-      trigger: stage,
-      start: function () { return 'top top+=' + (window.VscApp.getHeaderHeight() + 16); },
-      end: '+=200%',
-      pin: true,
-      pinSpacing: true,
-      anticipatePin: 1,
-      invalidateOnRefresh: true,
-      scrub: 0.4,
-      snap: {
-        snapTo: 1 / 2,
-        duration: { min: 0.2, max: 0.5 },
-        ease: 'power1.inOut',
-        delay: 0.05
-      },
-      onUpdate: function (self) {
-        var idx = Math.round(self.progress * 2);
-        if (idx !== activeSpotlightIndex) {
-          setSpotlightState(idx, true);
-        }
-      }
-    });
-
-    window.VscApp.pins.spotlight = st;
-  }
 
   function initGlobalReveals() {
     var gsap = window.gsap;
@@ -809,13 +606,18 @@
 
     gsap.registerPlugin(ScrollTrigger);
     ScrollTrigger.config({ ignoreMobileResize: true });
+    ScrollTrigger.addEventListener('refresh', function () {
+      if (window.VscApp && window.VscApp.lenis) {
+        window.VscApp.lenis.resize();
+      }
+    });
 
     var mm = gsap.matchMedia();
     mm.add(
       {
         motion: '(prefers-reduced-motion: no-preference)',
         reduce: '(prefers-reduced-motion: reduce)',
-        pinOK: '(min-width: 1100px) and (min-height: 700px)',
+        pinOK: '(min-width: 992px) and (min-height: 620px)',
         fine: '(hover: hover) and (pointer: fine)'
       },
       function (ctx) {
@@ -829,7 +631,7 @@
         initHero(c.fine, lowEnd);
         initGlobalReveals();
         if (canPin) {
-          initLoansPin();
+          initLoansStack();
         }
         initBusinesses();
         initAbout(c.fine, lowEnd);
@@ -839,12 +641,6 @@
           initStepsPin();
         } else {
           initStepsSticky();
-        }
-        if (canPin) {
-          initBanksPin();
-        }
-        if (canPin) {
-          initSpotlightPin();
         }
 
         return function () {

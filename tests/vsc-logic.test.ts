@@ -91,3 +91,26 @@ test('Low-end device heuristic detects low CPU cores or Save-Data', () => {
   assert.equal(VscLogic.isLowEndDevice({ hardwareConcurrency: 8, connection: { saveData: true } }), true);
   assert.equal(VscLogic.isLowEndDevice({ hardwareConcurrency: 8, connection: { saveData: false } }), false);
 });
+
+test('Marquee clone count covers wide viewports without seams', () => {
+  assert.equal(VscLogic.computeMarqueeCloneCount(1440, 2200), 2);
+  assert.equal(VscLogic.computeMarqueeCloneCount(1440, 700), 4);
+  assert.equal(VscLogic.computeMarqueeCloneCount(1920, 900), 4);
+});
+
+test('Loan deck state computes receding depth transforms cleanly', () => {
+  const active = VscLogic.computeLoanDeckState(2, 2);
+  assert.equal(active.y, 0);
+  assert.equal(active.scale, 1);
+  assert.equal(active.opacity, 1);
+
+  const behindOne = VscLogic.computeLoanDeckState(1, 2);
+  assert.equal(behindOne.y, -12);
+  assert.equal(behindOne.scale, 0.965);
+  assert.equal(behindOne.opacity, 0.84);
+
+  const behindFour = VscLogic.computeLoanDeckState(0, 4);
+  assert.equal(behindFour.y, -48);
+  assert.equal(behindFour.scale, 0.86);
+  assert.equal(behindFour.opacity, 0.36);
+});

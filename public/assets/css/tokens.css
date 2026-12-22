@@ -6,7 +6,7 @@
 
 :root {
   /* Brand (supplied) */
-  --color-brand-blue: #024F9F;
+  --color-brand-blue: #1925aa;
   --color-brand-red: #EE2329;
   --color-surface-base: #FFFFFF;
   --color-text-primary: #171C24;
@@ -49,9 +49,11 @@
   --color-success-bg: rgba(6, 118, 71, 0.1);
   --color-scrim-photo: linear-gradient(180deg, rgba(23, 28, 36, 0.05) 35%, rgba(23, 28, 36, 0.76) 100%);
   --color-scrim-tall: linear-gradient(180deg, rgba(23, 28, 36, 0.1) 25%, rgba(23, 28, 36, 0.82) 100%);
-  --color-placeholder-bg: #DDE4EE;
-  --color-placeholder-stripe: #CFD9E7;
-  --color-placeholder-ink: #475569;
+  --color-placeholder-bg: #171C24;
+  --color-placeholder-stripe: #232B38;
+  --color-placeholder-ink: #E5E9EF;
+  --color-placeholder-surface: linear-gradient(145deg, #171C24 0%, #232B38 58%, #013A75 100%);
+  --color-placeholder-surface-soft: linear-gradient(145deg, #F5F7FA 0%, #E3ECF7 100%);
   --color-silhouette-bg: #DCE5F2;
   --color-silhouette-figure: #7E92AE;
   --color-silhouette-figure-dark: #5B6F8C;

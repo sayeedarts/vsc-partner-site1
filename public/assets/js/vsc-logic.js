@@ -120,6 +120,21 @@
     return left + ' / ' + right;
   }
 
+  function computeMarqueeCloneCount(viewportWidth, listWidth) {
+    var safeViewport = typeof viewportWidth === 'number' && viewportWidth > 0 ? viewportWidth : 1280;
+    var safeList = typeof listWidth === 'number' && listWidth > 0 ? listWidth : safeViewport;
+    return Math.max(2, Math.ceil(safeViewport / safeList) + 1);
+  }
+
+  function computeLoanDeckState(cardIndex, activeStep) {
+    var depth = Math.max(0, activeStep - cardIndex);
+    return {
+      y: depth === 0 ? 0 : -12 * depth,
+      scale: clampNumber(Number((1 - 0.035 * depth).toFixed(4)), 0.84, 1),
+      opacity: clampNumber(Number((1 - 0.16 * depth).toFixed(4)), 0.35, 1)
+    };
+  }
+
   function isLowEndDevice(nav) {
     if (!nav) return false;
     var lowCores = typeof nav.hardwareConcurrency === 'number' && nav.hardwareConcurrency <= 2;
@@ -136,6 +151,8 @@
     clampIndex: clampIndex,
     computePinScrollTarget: computePinScrollTarget,
     computeVelocityTimeScale: computeVelocityTimeScale,
+    computeMarqueeCloneCount: computeMarqueeCloneCount,
+    computeLoanDeckState: computeLoanDeckState,
     formatCounter: formatCounter,
     isLowEndDevice: isLowEndDevice
   };

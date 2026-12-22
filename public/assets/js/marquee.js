@@ -1,134 +1,216 @@
 /* ==========================================================================
-   Venture Studio Capital Partners — Ticker & Photo-Card Marquee Engine (§4.5)
-   Supports seamless looping, scroll-velocity coupling, hover pause, focus
-   pause, visibility/offscreen auto-pause, and accessible manual scroll mode.
+   Venture Studio Capital Partners — Ticker & Photo-Card Marquee Engine
+   Continuous seamless looping in left/right directions, dynamic multi-copy
+   viewport coverage, IntersectionObserver offscreen auto-pause, pointer-safe
+   keyboard focus pause, and accessible reduced-motion fallback.
    ========================================================================== */
 (function () {
   'use strict';
 
-  function createMarqueeRow(rowEl, groupState, reducedMotion, lowEnd) {
+  function createMarqueeRow(rowEl, groupState, reducedMotion) {
     var track = rowEl.querySelector('[data-marquee-track]');
     if (!track) return null;
 
     var originalList = track.firstElementChild;
     if (!originalList) return null;
 
-    // Duplicate once with aria-hidden and tabindex="-1" on focusable descendants
-    var clone = originalList.cloneNode(true);
-    clone.setAttribute('aria-hidden', 'true');
-    clone.setAttribute('data-marquee-clone', 'true');
-    var cloneFocusables = clone.querySelectorAll('a, button, input, [tabindex]');
-    for (var i = 0; i < cloneFocusables.length; i++) {
-      cloneFocusables[i].setAttribute('tabindex', '-1');
-    }
-    track.appendChild(clone);
-
     var directionAttr = rowEl.getAttribute('data-marquee-direction') || 'left';
-    var baseDir = directionAttr === 'right' ? -1 : 1;
     var baseDuration = parseFloat(rowEl.getAttribute('data-marquee-duration') || '40');
     if (window.innerWidth < 768) {
       baseDuration = Math.max(24, baseDuration * 0.72);
     }
-    var followScroll = rowEl.getAttribute('data-marquee-follow') === 'true';
 
+    var isInteractiveCardMarquee =
+      rowEl.classList.contains('biz-marquee__viewport') ||
+      rowEl.classList.contains('banks-marquee');
+
+    var copies = 2;
     var tween = null;
-    var hoverPaused = false;
     var inViewport = true;
+    var hoverPaused = false;
+    var pointerPressed = false;
 
-    if (!reducedMotion && typeof window.gsap !== 'undefined') {
+    function clearClones() {
+      var existing = track.querySelectorAll('[data-marquee-clone="true"]');
+      for (var i = 0; i < existing.length; i++) {
+        existing[i].remove();
+      }
+    }
+
+    function computeCopies() {
+      var viewportW = rowEl.clientWidth || window.innerWidth || 1280;
+      var listW = originalList.getBoundingClientRect().width || viewportW;
+      var needed = window.VscLogic
+        ? window.VscLogic.computeMarqueeCloneCount(viewportW, listW)
+        : Math.max(2, Math.ceil(viewportW / Math.max(1, listW)) + 1);
+
+      if (needed === 2 && listW < viewportW * 1.35) {
+        needed = 3;
+      }
+      return needed;
+    }
+
+    function ensureClones() {
+      clearClones();
+      copies = computeCopies();
+
+      for (var c = 1; c < copies; c++) {
+        var clone = originalList.cloneNode(true);
+        clone.removeAttribute('id');
+        clone.setAttribute('aria-hidden', 'true');
+        clone.setAttribute('data-marquee-clone', 'true');
+
+        var cloneIds = clone.querySelectorAll('[id]');
+        for (var k = 0; k < cloneIds.length; k++) {
+          cloneIds[k].removeAttribute('id');
+        }
+
+        var cloneFocusables = clone.querySelectorAll('a, button, input, [tabindex]');
+        for (var i = 0; i < cloneFocusables.length; i++) {
+          cloneFocusables[i].setAttribute('tabindex', '-1');
+        }
+
+        var cloneImgs = clone.querySelectorAll('img[data-fallback-bound]');
+        for (var m = 0; m < cloneImgs.length; m++) {
+          cloneImgs[m].removeAttribute('data-fallback-bound');
+        }
+
+        track.appendChild(clone);
+      }
+
+      if (window.VscApp && typeof window.VscApp.bindMediaFrames === 'function') {
+        window.VscApp.bindMediaFrames(track);
+      }
+    }
+
+    function buildTween(preserveProgress) {
+      if (reducedMotion || typeof window.gsap === 'undefined') return;
+
+      var prevProgress = 0;
+      if (tween) {
+        prevProgress = tween.progress();
+        tween.kill();
+        tween = null;
+      }
+
+      var shiftPercent = -(100 / copies);
       if (directionAttr === 'right') {
         tween = window.gsap.fromTo(
           track,
-          { xPercent: -50 },
+          { xPercent: shiftPercent },
           {
             xPercent: 0,
             duration: baseDuration,
             ease: 'none',
-            repeat: -1
+            repeat: -1,
+            force3D: true
           }
         );
       } else {
-        tween = window.gsap.to(track, {
-          xPercent: -50,
-          duration: baseDuration,
-          ease: 'none',
-          repeat: -1
-        });
+        tween = window.gsap.fromTo(
+          track,
+          { xPercent: 0 },
+          {
+            xPercent: shiftPercent,
+            duration: baseDuration,
+            ease: 'none',
+            repeat: -1,
+            force3D: true
+          }
+        );
       }
+
+      if (prevProgress > 0 && preserveProgress) {
+        tween.progress(prevProgress);
+      }
+      applyRunningState();
     }
 
     function applyRunningState() {
       if (!tween) return;
-      var shouldRun = !groupState.userPaused && !groupState.focusPaused && !document.hidden && inViewport && !hoverPaused;
-      if (shouldRun) {
-        tween.play();
-      } else {
+      var manual = groupState.focusPaused || reducedMotion;
+      var shouldRun = !manual && !document.hidden && inViewport;
+
+      if (!shouldRun) {
         tween.pause();
+        return;
+      }
+
+      tween.play();
+      if (isInteractiveCardMarquee && typeof window.gsap !== 'undefined') {
+        window.gsap.to(tween, {
+          timeScale: hoverPaused ? 0 : 1,
+          duration: 0.35,
+          ease: 'power2.out',
+          overwrite: true
+        });
+      } else {
+        tween.timeScale(hoverPaused ? 0 : 1);
       }
     }
 
-    // Hover pause (pointer devices only)
-    if (window.matchMedia && window.matchMedia('(hover: hover)').matches) {
+    ensureClones();
+    buildTween(false);
+
+    // Track pointer interaction so clicking a card doesn't lock keyboard manual-scroll mode
+    rowEl.addEventListener('pointerdown', function () {
+      pointerPressed = true;
+      setTimeout(function () {
+        pointerPressed = false;
+      }, 250);
+    }, { passive: true });
+
+    // Gentle hover pause on interactive photo/bank cards without snapping transform
+    if (isInteractiveCardMarquee) {
       rowEl.addEventListener('mouseenter', function () {
-        if (!tween || groupState.userPaused) return;
         hoverPaused = true;
-        window.gsap.to(tween, { timeScale: 0, duration: 0.4, overwrite: true });
+        applyRunningState();
       });
       rowEl.addEventListener('mouseleave', function () {
-        if (!tween || groupState.userPaused) return;
         hoverPaused = false;
-        window.gsap.to(tween, { timeScale: 1, duration: 0.4, overwrite: true });
+        applyRunningState();
       });
     }
 
-    // Focus entering a link inside the moving track pauses it (§4.5)
+    // Genuine keyboard focus entering an interactive descendant enables manual horizontal scroll
     rowEl.addEventListener('focusin', function (e) {
-      if (e.target.closest('button[data-marquee-pause]')) return;
+      if (pointerPressed) return;
+      var isFocusVisible = false;
+      try {
+        isFocusVisible = e.target && e.target.matches(':focus-visible');
+      } catch (err) {
+        isFocusVisible = true;
+      }
+      if (!isFocusVisible) return;
       groupState.focusPaused = true;
       groupState.syncAll();
     });
 
     rowEl.addEventListener('focusout', function (e) {
-      if (!rowEl.contains(e.relatedTarget)) {
+      if (!rowEl.contains(e.relatedTarget) && groupState.focusPaused) {
         groupState.focusPaused = false;
         groupState.syncAll();
       }
     });
 
-    // Pause offscreen
-    if (typeof window.ScrollTrigger !== 'undefined' && tween) {
-      window.ScrollTrigger.create({
-        trigger: rowEl,
-        start: 'top bottom+=100',
-        end: 'bottom top-=100',
-        onToggle: function (self) {
-          inViewport = self.isActive;
+    // Pause offscreen cleanly using IntersectionObserver (independent of GSAP pin order)
+    if (typeof IntersectionObserver !== 'undefined' && tween) {
+      var observer = new IntersectionObserver(
+        function (entries) {
+          if (!entries.length) return;
+          inViewport = entries[0].isIntersecting;
           applyRunningState();
-        }
-      });
+        },
+        { rootMargin: '160px 0px', threshold: 0 }
+      );
+      observer.observe(rowEl);
+    }
 
-      // Scroll-velocity coupling (disabled on low-end devices)
-      if (!lowEnd) {
-        var resetTimer = null;
-        window.ScrollTrigger.create({
-          trigger: rowEl,
-          start: 'top bottom',
-          end: 'bottom top',
-          onUpdate: function (self) {
-            if (groupState.userPaused || groupState.focusPaused || hoverPaused || !inViewport) return;
-            var velocity = self.getVelocity();
-            var scale = window.VscLogic
-              ? window.VscLogic.computeVelocityTimeScale(velocity, 1, followScroll)
-              : 1;
-            tween.timeScale(scale);
-            clearTimeout(resetTimer);
-            resetTimer = setTimeout(function () {
-              if (!groupState.userPaused && !hoverPaused) {
-                window.gsap.to(tween, { timeScale: 1, duration: 0.8, overwrite: 'auto' });
-              }
-            }, 120);
-          }
-        });
+    function refreshLayout() {
+      var needed = computeCopies();
+      if (needed !== copies || !tween) {
+        ensureClones();
+        buildTween(true);
       }
     }
 
@@ -136,14 +218,13 @@
       el: rowEl,
       track: track,
       tween: tween,
-      baseDir: baseDir,
+      refreshLayout: refreshLayout,
       applyRunningState: applyRunningState
     };
   }
 
   function initMarquees() {
     var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var lowEnd = window.VscLogic ? window.VscLogic.isLowEndDevice(navigator) : false;
     var groups = Array.prototype.slice.call(document.querySelectorAll('[data-marquee-group]'));
     var allGroups = [];
 
@@ -157,11 +238,10 @@
       var state = {
         name: groupName,
         el: groupEl,
-        userPaused: reducedMotion,
         focusPaused: false,
         rows: [],
         syncAll: function () {
-          var manual = state.userPaused || state.focusPaused || reducedMotion;
+          var manual = state.focusPaused || reducedMotion;
           groupEl.classList.toggle('is-manual-scroll', manual);
           state.rows.forEach(function (r) {
             if (r) r.applyRunningState();
@@ -170,41 +250,33 @@
       };
 
       rowEls.forEach(function (rowEl) {
-        var rowObj = createMarqueeRow(rowEl, state, reducedMotion, lowEnd);
+        var rowObj = createMarqueeRow(rowEl, state, reducedMotion);
         if (rowObj) state.rows.push(rowObj);
       });
 
-      var pauseBtns = Array.prototype.slice.call(
-        document.querySelectorAll('[data-marquee-pause="' + groupName + '"]')
-      );
-
-      function updateButtons() {
-        pauseBtns.forEach(function (btn) {
-          btn.setAttribute('aria-pressed', String(state.userPaused));
-          var icon = btn.querySelector('[data-pause-icon]');
-          var label = btn.querySelector('[data-pause-label]');
-          if (icon) {
-            icon.classList.toggle('fa-pause', !state.userPaused);
-            icon.classList.toggle('fa-play', state.userPaused);
-          }
-          if (label) {
-            label.textContent = state.userPaused ? 'Resume scrolling rows' : 'Pause scrolling rows';
-          }
-        });
-      }
-
-      pauseBtns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          state.userPaused = !state.userPaused;
-          updateButtons();
-          state.syncAll();
-        });
-      });
-
-      updateButtons();
       state.syncAll();
       allGroups.push(state);
     });
+
+    function refreshAllMarquees() {
+      allGroups.forEach(function (g) {
+        g.rows.forEach(function (r) {
+          if (r && typeof r.refreshLayout === 'function') {
+            r.refreshLayout();
+          }
+        });
+      });
+    }
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(refreshAllMarquees);
+    }
+
+    var resizeTimer = null;
+    window.addEventListener('resize', function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(refreshAllMarquees, 200);
+    }, { passive: true });
 
     document.addEventListener('visibilitychange', function () {
       allGroups.forEach(function (g) {
