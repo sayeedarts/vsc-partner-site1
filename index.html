@@ -96,10 +96,79 @@
       </a>
 
       <nav class="site-nav" aria-label="Primary navigation">
-        <a class="site-nav__link" href="#loans" data-spy-link="loans">Loans</a>
-        <a class="site-nav__link" href="#how-it-works" data-spy-link="how-it-works">How it works</a>
-        <a class="site-nav__link" href="#about" data-spy-link="about">About Us</a>
-        <a class="site-nav__link" href="#banks" data-spy-link="banks">Banks</a>
+        <div class="nav-drop">
+          <button type="button" class="site-nav__link nav-drop__btn" aria-expanded="false" aria-controls="nav-loans-panel">
+            <span>Loans</span>
+            <i class="fa-solid fa-chevron-down nav-drop__chevron" aria-hidden="true"></i>
+          </button>
+          <div class="nav-drop__panel" id="nav-loans-panel" role="region" aria-label="Loan options">
+            <ul class="nav-drop__grid">
+              <li>
+                <a class="nav-drop__item" href="business-loan.html">
+                  <span class="nav-drop__icon" aria-hidden="true"><i class="fa-solid fa-briefcase"></i></span>
+                  <span>
+                    <span class="nav-drop__title">Business Loan</span>
+                    <span class="nav-drop__desc">Financial support for business development, expansion and operational needs.</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="nav-drop__item" href="collateral-free-loan.html">
+                  <span class="nav-drop__icon" aria-hidden="true"><i class="fa-solid fa-unlock"></i></span>
+                  <span>
+                    <span class="nav-drop__title">Collateral-Free Loan</span>
+                    <span class="nav-drop__desc">Loan without giving your house or property as security.</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="nav-drop__item" href="working-capital.html">
+                  <span class="nav-drop__icon" aria-hidden="true"><i class="fa-solid fa-coins"></i></span>
+                  <span>
+                    <span class="nav-drop__title">Working Capital</span>
+                    <span class="nav-drop__desc">Money for daily business: stock, salaries and bills.</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="nav-drop__item" href="project-loan.html">
+                  <span class="nav-drop__icon" aria-hidden="true"><i class="fa-solid fa-building"></i></span>
+                  <span>
+                    <span class="nav-drop__title">Project Loan</span>
+                    <span class="nav-drop__desc">Big loan for a new factory, plant or project.</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="nav-drop__item" href="equity-funding.html">
+                  <span class="nav-drop__icon" aria-hidden="true"><i class="fa-solid fa-chart-pie"></i></span>
+                  <span>
+                    <span class="nav-drop__title">Equity Funding</span>
+                    <span class="nav-drop__desc">Money from investors for a share in your company. No monthly EMI.</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a class="nav-drop__item" href="loan-takeover.html">
+                  <span class="nav-drop__icon" aria-hidden="true"><i class="fa-solid fa-right-left"></i></span>
+                  <span>
+                    <span class="nav-drop__title">Loan Takeover</span>
+                    <span class="nav-drop__desc">Move your existing loan to another bank on better terms.</span>
+                  </span>
+                </a>
+              </li>
+            </ul>
+            <div class="nav-drop__footer">
+              <span class="nav-drop__note">Final approval is always by the bank.</span>
+              <a class="nav-drop__all" href="services.html"><span>All loans</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+          </div>
+        </div>
+        <a class="site-nav__link" href="how-it-works.html">How it works</a>
+        <a class="site-nav__link" href="about.html">About Us</a>
+        <a class="site-nav__link" href="team.html">Our Team</a>
+        <a class="site-nav__link" href="banking-partners.html">Banks</a>
+        <a class="site-nav__link" href="contact.html">Contact</a>
       </nav>
 
       <div class="site-header__actions">
@@ -139,10 +208,26 @@
   <!-- Mobile Navigation Sheet -->
   <div class="mobile-sheet" id="mobile-menu-sheet" role="dialog" aria-modal="true" aria-label="Site navigation" data-lenis-prevent hidden>
     <nav class="mobile-sheet__nav" aria-label="Mobile navigation">
-      <a class="mobile-sheet__link" href="#loans"><span>Loans</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-      <a class="mobile-sheet__link" href="#how-it-works"><span>How it works</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-      <a class="mobile-sheet__link" href="#about"><span>About Us</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-      <a class="mobile-sheet__link" href="#banks"><span>Banks</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      <div class="mob-nav-group">
+        <button type="button" class="mob-nav-toggle" aria-expanded="false" aria-controls="mob-loans-panel" data-mob-loans-toggle>
+          <span>Loans</span>
+          <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <ul class="mob-nav-sublist" id="mob-loans-panel" hidden>
+          <li><a href="services.html"><i class="fa-solid fa-layer-group" aria-hidden="true"></i><span>All loan solutions</span></a></li>
+          <li><a href="business-loan.html"><i class="fa-solid fa-briefcase" aria-hidden="true"></i><span>Business Loan</span></a></li>
+          <li><a href="collateral-free-loan.html"><i class="fa-solid fa-unlock" aria-hidden="true"></i><span>Collateral-Free Loan</span></a></li>
+          <li><a href="working-capital.html"><i class="fa-solid fa-coins" aria-hidden="true"></i><span>Working Capital</span></a></li>
+          <li><a href="project-loan.html"><i class="fa-solid fa-building" aria-hidden="true"></i><span>Project Loan</span></a></li>
+          <li><a href="equity-funding.html"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i><span>Equity Funding</span></a></li>
+          <li><a href="loan-takeover.html"><i class="fa-solid fa-right-left" aria-hidden="true"></i><span>Loan Takeover</span></a></li>
+        </ul>
+      </div>
+      <a class="mobile-sheet__link" href="how-it-works.html"><span>How it works</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      <a class="mobile-sheet__link" href="about.html"><span>About Us</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      <a class="mobile-sheet__link" href="team.html"><span>Our Team</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      <a class="mobile-sheet__link" href="banking-partners.html"><span>Banks</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      <a class="mobile-sheet__link" href="contact.html"><span>Contact</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
     </nav>
     <div class="mobile-sheet__footer">
       <div class="mobile-sheet__contact">

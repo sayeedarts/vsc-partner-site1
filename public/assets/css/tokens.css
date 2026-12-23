@@ -60,6 +60,19 @@
   --color-avatar-bg: #E3ECF7;
   --color-avatar-on-dark-bg: #232B38;
 
+  /* Shared tints, overlays & decorative sizing */
+  --color-brand-blue-tint-04: color-mix(in srgb, var(--color-brand-blue) 4%, var(--color-surface-base));
+  --color-brand-blue-tint-06: color-mix(in srgb, var(--color-brand-blue) 6%, var(--color-surface-base));
+  --color-brand-blue-tint-08: color-mix(in srgb, var(--color-brand-blue) 8%, var(--color-surface-base));
+  --color-brand-blue-tint-12: color-mix(in srgb, var(--color-brand-blue) 12%, var(--color-surface-base));
+  --color-brand-blue-tint-16: color-mix(in srgb, var(--color-brand-blue) 16%, var(--color-surface-base));
+  --color-brand-blue-tint-24: color-mix(in srgb, var(--color-brand-blue) 24%, var(--color-surface-base));
+  --color-brand-blue-tint-30: color-mix(in srgb, var(--color-brand-blue) 30%, var(--color-surface-base));
+  --color-grid-line-on-tint: rgba(255, 255, 255, 0.72);
+  --color-scrim-card: linear-gradient(180deg, transparent 35%, color-mix(in srgb, var(--color-ink-900) 86%, transparent) 100%);
+  --color-studio-bg: color-mix(in srgb, var(--color-surface-soft) 80%, var(--color-border));
+  --dot-node-size: 8px;
+
   /* Single approved gradient (Hero only) */
   --hero-gradient: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 42%, var(--color-blue-tint-light) 100%);
 
