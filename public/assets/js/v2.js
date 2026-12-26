@@ -289,34 +289,49 @@
 
     if (prefersReduced) return;
 
+    var photoCard = hero.querySelector('.hs-v3-photo');
+
     if (finePointer) {
       var heroRaf = null;
       var mxPct = 50;
       var myPct = 42;
+      var dxNorm = 0;
+      var dyNorm = 0;
 
       hero.addEventListener('pointermove', function (e) {
         if (e.pointerType !== 'mouse') return;
         var r = hero.getBoundingClientRect();
         mxPct = ((e.clientX - r.left) / Math.max(1, r.width)) * 100;
         myPct = ((e.clientY - r.top) / Math.max(1, r.height)) * 100;
+        dxNorm = (e.clientX - (r.left + r.width / 2));
+        dyNorm = (e.clientY - (r.top + r.height / 2));
         if (!heroRaf) {
           heroRaf = requestAnimationFrame(function () {
             heroRaf = null;
             hero.style.setProperty('--hs-mx', mxPct.toFixed(1) + '%');
             hero.style.setProperty('--hs-my', myPct.toFixed(1) + '%');
+            if (photoCard) {
+              var tx = dxNorm * 0.02;
+              var ty = dyNorm * 0.02;
+              photoCard.style.transform = 'translate3d(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px,0)';
+            }
           });
         }
       }, { passive: true });
+
+      hero.addEventListener('pointerleave', function () {
+        if (photoCard) photoCard.style.transform = '';
+      });
     }
 
-    var visualImg = hero.querySelector('.hs-v3-visual img');
-    if (visualImg && typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined') {
+    var photoImg = hero.querySelector('.hs-v3-photo img');
+    if (photoImg && typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined') {
       window.gsap.registerPlugin(window.ScrollTrigger);
       window.gsap.fromTo(
-        visualImg,
+        photoImg,
         { scale: 1 },
         {
-          scale: 1.07,
+          scale: 1.08,
           ease: 'none',
           scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.45 }
         }
