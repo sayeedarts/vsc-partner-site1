@@ -7,6 +7,7 @@ export default defineConfig(() => {
       rollupOptions: {
         input: {
           main: path.resolve(__dirname, 'index.html'),
+          indexv2: path.resolve(__dirname, 'indexv2.html'),
           about: path.resolve(__dirname, 'about.html'),
           team: path.resolve(__dirname, 'team.html'),
           services: path.resolve(__dirname, 'services.html'),

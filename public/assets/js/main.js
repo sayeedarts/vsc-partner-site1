@@ -493,6 +493,87 @@
     });
   }
 
+  function initTrailingCursor() {
+    var finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (!finePointer || app.reducedMotion) return;
+
+    var dot = document.createElement('div');
+    dot.className = 'vsc-cursor-dot';
+    dot.setAttribute('aria-hidden', 'true');
+
+    var ring = document.createElement('div');
+    ring.className = 'vsc-cursor-ring';
+    ring.setAttribute('aria-hidden', 'true');
+
+    document.body.appendChild(dot);
+    document.body.appendChild(ring);
+
+    var mx = -100;
+    var my = -100;
+    var rx = -100;
+    var ry = -100;
+    var active = false;
+    var rafId = null;
+
+    function raf() {
+      if (!active) {
+        rafId = null;
+        return;
+      }
+      rx += (mx - rx) * 0.18;
+      ry += (my - ry) * 0.18;
+      dot.style.transform = 'translate3d(' + mx + 'px,' + my + 'px,0)';
+      ring.style.transform = 'translate3d(' + rx.toFixed(1) + 'px,' + ry.toFixed(1) + 'px,0)';
+      rafId = requestAnimationFrame(raf);
+    }
+
+    window.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      mx = e.clientX;
+      my = e.clientY;
+      if (!active) {
+        active = true;
+        document.body.classList.add('vsc-cursor-active');
+        rx = mx;
+        ry = my;
+        if (!rafId) rafId = requestAnimationFrame(raf);
+      }
+
+      var target = e.target;
+      var onDark = Boolean(
+        target &&
+        target.closest &&
+        target.closest('.on-blue, .cta-band, .ticker, .topbar, .ip-cta__box, .site-dark')
+      );
+      dot.classList.toggle('is-on-dark', onDark);
+      ring.classList.toggle('is-on-dark', onDark);
+
+      var card = target && target.closest ? target.closest('.loan-card, .ip-loan-card, .biz-card') : null;
+      var applyBtn = target && target.closest ? target.closest('.btn-vsc-primary') : null;
+      if (applyBtn) {
+        ring.textContent = 'Apply';
+        ring.classList.add('is-label');
+        ring.classList.remove('is-hover');
+      } else if (card && !(target.closest && target.closest('button'))) {
+        ring.textContent = 'View';
+        ring.classList.add('is-label');
+        ring.classList.remove('is-hover');
+      } else if (target && target.closest && target.closest('a, button')) {
+        ring.textContent = '';
+        ring.classList.remove('is-label');
+        ring.classList.add('is-hover');
+      } else {
+        ring.textContent = '';
+        ring.classList.remove('is-label', 'is-hover');
+      }
+    }, { passive: true });
+
+    document.addEventListener('mouseleave', function () {
+      active = false;
+      document.body.classList.remove('vsc-cursor-active');
+    });
+  }
+
   app.bindMediaFrames = bindMediaFrames;
 
   document.addEventListener('DOMContentLoaded', function () {
@@ -506,5 +587,6 @@
     initMobileLoansAccordion();
     initMobileBottomBar();
     initFooterAccordions();
+    initTrailingCursor();
   });
 })();
