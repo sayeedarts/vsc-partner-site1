@@ -169,6 +169,63 @@
   --z-mobile-bar: 130;
   --z-backtop: 140;
   --z-skip: 200;
+
+  /* ------------------------------------------------------------------------
+     Promoted Homepage (V2) Design Tokens
+     Preserves exact V2 palette, type, spacing, radii, motion & layers.
+     ------------------------------------------------------------------------ */
+  /* Colors */
+  --v2-blue: #1B23A8;
+  --v2-blue-mid: #161D8A;
+  --v2-deep: #10155F;
+  --v2-blue-glow: #3A47E5;
+  --v2-ice: #C9D2FF;
+  --v2-red: #E31E24;
+  --v2-red-dark: #C2161B;
+  --v2-ink: #111111;
+  --v2-muted: #5E6272;
+  --v2-soft: #EAEEF8;
+  --v2-grey-bg: #F7F7F8;
+  --v2-line: #DDE1F5;
+  --v2-white: #FFFFFF;
+  --v2-on-blue-muted: rgba(255, 255, 255, 0.84);
+  --v2-on-blue-dim: rgba(255, 255, 255, 0.34);
+  --v2-on-blue-line: rgba(255, 255, 255, 0.2);
+  --v2-on-blue-glass: rgba(255, 255, 255, 0.1);
+  --v2-on-blue-glass-hover: rgba(255, 255, 255, 0.16);
+  --v2-backdrop: rgba(10, 14, 52, 0.65);
+  --v2-err: #B42318;
+  --v2-err-bg: #FEF2F2;
+  --v2-ok: #067647;
+  --v2-ok-bg: #ECFDF3;
+
+  /* Typography */
+  --v2-font-display: var(--font-display);
+  --v2-font-body: var(--font-body);
+
+  /* Layout & Spacing */
+  --v2-max: 1280px;
+  --v2-px: 20px;
+  --v2-py: 40px;
+  --v2-r-panel: 20px;
+  --v2-r-input: 12px;
+  --v2-r-pill: 9999px;
+
+  /* Effects & Motion */
+  --v2-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --v2-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --v2-ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+  --v2-dur: 500ms;
+
+  /* Z-index layers */
+  --v2-z-base: 1;
+  --v2-z-sticky: 20;
+  --v2-z-header: 100;
+  --v2-z-progress: 110;
+  --v2-z-backdrop: 130;
+  --v2-z-sheet: 140;
+  --v2-z-cursor: 200;
+  --v2-z-skip: 250;
 }
 
 @media (min-width: 768px) {
@@ -178,6 +235,16 @@
     --panel-inset: 24px;
     --ticker-h: 72px;
     --ticker-blue-h: 80px;
+    --v2-px: 32px;
+    --v2-py: 64px;
+    --v2-r-panel: 28px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --v2-px: 48px;
+    --v2-py: 72px;
   }
 }
 
